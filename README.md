@@ -1,6 +1,6 @@
 # Hoppa
 
-Telefonda oynanan 12 adet 3D mini oyun ve bunları toplayan oyun sitesi. Derleme adımı yok, düz ES modülleri.
+Telefonda oynanan 20 adet 3D mini oyun ve bunları toplayan oyun sitesi. Derleme adımı yok, düz ES modülleri.
 
 ## Çalıştırma
 
