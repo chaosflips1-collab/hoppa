@@ -124,4 +124,11 @@ footer { background: var(--mor); color: #cdbbe6; padding-block: 26px calc(26px +
 @media (max-width: 700px) and (orientation: landscape), (max-height: 700px) and (orientation: portrait) { .dugmeler i { width: 72px; } .dugmeler .sag { left: 96px; } .dugmeler .zipla { width: 92px; font-size: 20px; } }
 /* Sıra kimdeyse ekranın çerçevesi onun rengi */
 #uzakNot.sira { background: var(--k); font-size: 19px; } #uzakNot.sira.r3 { color: var(--mor); }
-:is(.s0, .s1, .s2, .s3) > .hud::after { content: ""; position: absolute; inset: 0; border: 6px solid var(--k); animation: sira .5s; } .s0 > .hud { --k: #2f7de0; } .s1 > .hud { --k: #ff4d63; } .s2 > .hud { --k: #2fae5a; } .s3 > .hud { --k: #ffb81f; } @keyframes sira { from { border-width: 18px; } } .hud:has(~ .son)::after { display: none; }
+:is(.s0, .s1, .s2, .s3) > .hud { isolation: isolate; } :is(.s0, .s1, .s2, .s3) > .hud::after { content: ""; position: absolute; inset: 0; z-index: -1; border: 6px solid var(--k); animation: sira .5s; } .s0 > .hud { --k: #2f7de0; } .s1 > .hud { --k: #ff4d63; } .s2 > .hud { --k: #2fae5a; } .s3 > .hud { --k: #ffb81f; } @keyframes sira { from { border-width: 18px; } } .hud:has(~ .son)::after { display: none; }
+/* Yatay tutulan telefonda kartlar iki sütun: solda sonuç, sağda düğmeler */
+.perde { container: perde / size; }
+@container perde (max-height: 470px) and (min-width: 520px) {
+  .perde > .kutu { align-self: center; margin: -48px 0 0; max-width: min(620px, calc(100cqw - 104px)); padding: 16px; gap: 8px 16px; }
+  .son > .kutu { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-auto-flow: dense; align-items: center; } .son > .kutu > * { grid-column: 1; } .son > .kutu > :is(.dug, .oneri, .iki, .ikiSec) { grid-column: 2; } .son > .kutu > h2 { font-size: 26px; }
+  .son .yil-buyuk { margin-top: 0; } .son .yil-buyuk .ik { width: 52px; height: 52px; } .son .yil-buyuk .ik:nth-child(2) { width: 68px; height: 68px; } .son .oneri { display: block; grid-row: span 4; } .son .oneri img { max-height: 76px; object-fit: cover; }
+}
