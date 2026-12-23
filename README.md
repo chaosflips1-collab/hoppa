@@ -15,6 +15,7 @@ Sonra tarayıcıda http://localhost:8080. Yayınlamak için klasör herhangi bir
 - `js/motor.js`: çizim, dokunma, parçacık, gölge
 - `js/kit.js`: karakterler, arabalar, ağaçlar, malzemeler
 - `js/ses.js`: ses efektleri ve müzik
+- `site/`: canlı sitenin köküne olduğu gibi çıkan dosyalar (gizlilik sayfası, lisanslar, ileride app-ads.txt)
 - `resim/`: kapaklar (`node araclar/kapak.cjs` ile yeniden üretilir)
 
 ## Yeni oyun ekleme

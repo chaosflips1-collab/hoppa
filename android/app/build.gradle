@@ -3,7 +3,8 @@ plugins { id "com.android.application" }
 /* Oyunlar uygulamanın içinde gelir: yayımlanan site dosyaları assets/www altına kopyalanır */
 def www = layout.buildDirectory.dir("www")
 def siteyiKopyala = tasks.register("siteyiKopyala", Sync) {
-    from(rootDir.parentFile) { include "index.html", "gizlilik.html", "stil.css", "lisans.txt", "hoppa.webmanifest", "js/**", "resim/**", "font/**", "vendor/**" }
+    from(rootDir.parentFile) { include "index.html", "stil.css", "hoppa.webmanifest", "js/**", "resim/**", "font/**", "vendor/**" }
+    from(new File(rootDir.parentFile, "site"))
     into www.map { it.dir("www") }
 }
 
