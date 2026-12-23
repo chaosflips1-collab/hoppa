@@ -1,0 +1,33 @@
+plugins { id "com.android.application" }
+
+/* Oyunlar uygulamanın içinde gelir: yayımlanan site dosyaları assets/www altına kopyalanır */
+def www = layout.buildDirectory.dir("www")
+def siteyiKopyala = tasks.register("siteyiKopyala", Sync) {
+    from(rootDir.parentFile) { include "index.html", "gizlilik.html", "stil.css", "lisans.txt", "hoppa.webmanifest", "js/**", "resim/**", "font/**", "vendor/**" }
+    into www.map { it.dir("www") }
+}
+
+/* İmza bilgisi depoya girmez: android/imza.properties (dosya, sifre, ad) */
+def imza = new Properties(), imzaDosyasi = rootProject.file("imza.properties")
+if (imzaDosyasi.exists()) imzaDosyasi.withInputStream { imza.load(it) }
+
+def reklam = new Properties(); rootProject.file("reklam.properties").withInputStream { reklam.load(it) }
+
+android {
+    namespace "app.hoppa.oyunlar"
+    compileSdk 36
+    defaultConfig { applicationId "app.hoppa.oyunlar"; minSdk 24; targetSdk 36; versionCode 1; versionName "1.0"
+        manifestPlaceholders = [reklamUygulama: reklam.uygulama]; buildConfigField "String", "ARADA", "\"${reklam.arada}\""; buildConfigField "String", "SERIT", "\"${reklam.serit}\"" }
+    buildFeatures { buildConfig true }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+    sourceSets.main.assets.srcDir(www)
+    if (imza.dosya) signingConfigs { yukleme { storeFile file(imza.dosya); storePassword imza.sifre; keyAlias imza.ad; keyPassword imza.sifre } }
+    buildTypes { release { minifyEnabled true; shrinkResources true; proguardFiles getDefaultProguardFile("proguard-android-optimize.txt"), "kurallar.pro"; if (imza.dosya) signingConfig signingConfigs.yukleme } }
+}
+tasks.named("preBuild") { dependsOn siteyiKopyala }
+
+dependencies {
+    implementation "androidx.activity:activity:1.10.1"
+    implementation "androidx.webkit:webkit:1.14.0"
+    implementation "com.google.android.gms:play-services-ads:24.9.0"
+}

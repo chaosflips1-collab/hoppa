@@ -1,6 +1,6 @@
 # Hoppa
 
-Telefonda oynanan 67 adet 3D mini oyun ve bunları toplayan oyun sitesi. Derleme adımı yok, düz ES modülleri.
+Telefonda oynanan 79 adet 3D mini oyun ve bunları toplayan oyun sitesi. Derleme adımı yok, düz ES modülleri.
 
 ## Çalıştırma
 
@@ -31,10 +31,19 @@ Sonra tarayıcıda http://localhost:8080. Yayınlamak için klasör herhangi bir
 
 Rekorlar, yıldızlar ve ayarlar yalnızca oynanan cihazın tarayıcısında saklanır.
 
-## Ayrı telefondan iki kişi
+## Çok kişilik oyunlar
 
-- `sunucu/`: oda sunucusu (`cd sunucu && npm i && npm start`). Yalnız dokunuşları iki telefon arasında taşır, hiçbir şey saklamaz.
-- `js/oda.js`: oda bağlantısı ve eşzamanlı maç. İki telefon aynı tohumla aynı maçı hesaplar, araya yalnız dokunuşlar gider.
+- `js/cok.js`: 2-4 kişilik oyunların ortak kısmı (renkler, köşeler, puan tablosu, zar, tek kişide bilgisayar rakipler). Katalogda `cok: 4` ve `modlar` ile açılır.
+- Aynı telefonda 3-4 kişi kendi rengindeki köşeye dokunur; `sirali: true` olanlar sırayla oynanır.
+
+## Ayrı telefonlardan oynama (2-4 kişi)
+
+- `sunucu/`: oda sunucusu (`cd sunucu && npm i && npm start`). Yalnız dokunuşları telefonlar arasında taşır, hiçbir şey saklamaz.
+- `js/oda.js`: oda bağlantısı ve eşzamanlı maç. Bütün telefonlar aynı tohumla aynı maçı hesaplar, araya yalnız dokunuşlar gider.
 - `js/esit.js`: her tarayıcıda aynı sonucu veren matematik.
 - Seçenek canlı sitede `js/oda.js` içindeki `YAYINDA` true olunca görünür.
 - `vendor/three.module.min.js` içinde tek değişiklik var: kimlik üretimi oyunun tohumlu zarını tüketmesin diye ayrı bir `Math.random` kopyası kullanır.
+
+## Android
+
+`android/` klasörü siteyi uygulamanın içine koyar ve reklamı ekler. `android/reklam.properties` içindeki kimlikler Google'ın deneme kimlikleridir; yayından önce gerçekleriyle değişir. İmza dosyası depoda durmaz. Mağaza görselleri `node araclar/magaza.cjs` ile üretilir, metinler `magaza/metin.md` içinde.

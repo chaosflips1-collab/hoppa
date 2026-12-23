@@ -1,5 +1,6 @@
 /* Botlar sayfa içinde, her adımda çalışır */
 module.exports = {
+  ...Object.fromEntries(["boya", "iz", "bomba", "pist", "engel", "sandalye", "kale", "ludo", "merdiven", "mangala", "dama", "cevir"].map((q) => [q, (o) => o.oto()])),
   tavuk: (o) => { const d = o.d(); if (d.bitti) return; const y = d.engel.filter((e) => e.z < 0.6 && e.z > -(5 + d.hiz * 0.42)), c = (s) => y.filter((e) => e.s === s), tr = (s) => c(s).some((e) => e.t === "traktor"); if (tr(d.serit) && Math.random() < 0.5) { const n = [-1, 0, 1].filter((s) => Math.abs(s - d.serit) === 1 && !tr(s)); if (n.length) o.kaydir(n[0] < d.serit ? "sol" : "sag"); } const e = c(d.serit).sort((a, b) => b.z - a.z)[0]; if (e && e.z > -d.hiz * 0.2 - 0.8 && d.y < 0.1) o.kaydir(e.t === "kemer" ? "asagi" : "yukari"); },
   kurbaga: (o) => { const d = o.d(); if (d.durum !== "bekle") return; if (!d.guc) o.bas(); else if (d.guc >= d.uzak + (window.__sap || 0)) { o.birak(); window.__sap = (Math.random() - 0.5) * 0.09; } },
   penalti: (o) => { const d = o.d(); if (d.durum === "hazir" && Math.random() < 0.03) o.vur((Math.random() - 0.5) * 7.6, 0.4 + Math.random() * 2.5, 0.6 + Math.random() * 0.2, (Math.random() - 0.5) * 2); },

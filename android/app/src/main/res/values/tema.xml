@@ -1,0 +1,5 @@
+<resources>
+    <style name="Hoppa" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/zemin</item>
+    </style>
+</resources>
