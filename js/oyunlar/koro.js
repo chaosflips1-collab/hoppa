@@ -1,0 +1,22 @@
+/* Hayvan Korosu: söyledikleri sırayı aklında tut, aynısını çaldır */
+import { T, EGRI, ara, kis, rast, yak } from "../motor.js";
+import { M, MB, R, ag, kutu, silindir, kure, grup, hayvan, yildizGeo } from "../kit.js";
+import { zemin, uzak } from "../ortak.js";
+import { ses, E, titre, tirman } from "../ses.js";
+
+const NOTA = [392, 523.25, 659.25, 784, 880, 1046.5], RENK = [0xff5d73, 0xffc12e, 0x4cc35a, 0x37a8f0, 0xb06cf0, 0xff8a3d], TUR = ["kurbaga", "tavuk", "kedi", "penguen", "tavsan", "tilki"];
+export default function (m, ui, secim) {
+  const s = m.sahne; m.gok("#2b1d5e", "#8a3f9e"); m.gunesYon.set(-3, 12, 7); m.golge(9); m.kamera([0, 9.5, 14], [0, 0.7, 0.2], 40, 3.6); m.gokIsik.intensity = 0.85; zemin(s, 0x4a2a7a, -0.5);
+  const sah = ag(silindir(5.4, 5.6, 0.5, 60), 0x7a3fae, 0, -0.27, -0.3); s.add(sah); for (let i = 0; i < 28; i++) { const a = i / 28 * 6.283, q = ag(kure(0.13, 10), M(0xfff2c0, { emissive: 0xffd76a, emissiveIntensity: 0.9 }), Math.cos(a) * 5.4, 0.02, Math.sin(a) * 5.4 - 0.3, false); s.add(q); } const per = M(0xd12f55, { roughness: 0.7 }); for (let i = 0; i < 17; i++) s.add(ag(silindir(0.5, 0.55, 9, 14), per, -7.2 + i * 0.9, 3.5, -6.4));
+  const YER = [[-1.95, -2.9], [1.95, -2.9], [-1.95, 0.35], [1.95, 0.35], [-1.95, 3.6], [1.95, 3.6]], A = [];
+  const tr = [...TUR]; if (secim.karakter && !tr.includes(secim.karakter)) tr[4] = secim.karakter;
+  function ekle(i) { const [x, z] = YER[i], mt = M(RENK[i], { roughness: 0.35, emissive: RENK[i], emissiveIntensity: 0 }), p = ag(silindir(1.25, 1.35, 0.42, 40), mt, x, 0.18, z), h = hayvan(tr[i]); h.g.position.set(x, 0.38, z); s.add(p, h.g); const a = { p, h, mt, x, z, y: 0, i }; A.push(a); m.gecis(0.4, (k) => { h.g.scale.setScalar(k + 0.001); p.scale.setScalar(k + 0.001); }, EGRI.geri); return a; } for (let i = 0; i < 4; i++) ekle(i);
+  const nG = [yildizGeo(0.2, 0.55, 0.06)]; let D = [], no = 0, dur = "bekle", skor = 0, can = 3, bitti = false, tur = 0, zaf = 0, hizli = 0;
+  function cal(i, sure = 0.35) { const a = A[i]; a.y = sure; ses(NOTA[i], sure + 0.15, "triangle", 0.26); ses(NOTA[i] * 2, sure, "sine", 0.08); const n = ag(nG[0], M(RENK[i], { emissive: RENK[i], emissiveIntensity: 0.6 }), a.x, 2.3, a.z, false), w = rast(-0.6, 0.6); s.add(n); m.gecis(0.9, (k) => { n.position.set(a.x + Math.sin(k * 6) * 0.25 + w * k, 2.3 + k * 2, a.z); n.scale.setScalar(1 - k * k + 0.001); n.rotation.y = k * 4; }, EGRI.duz, () => s.remove(n)); m.halka(new T.Vector3(a.x, 0.45, a.z), RENK[i], 1.9); }
+  function goster() { dur = "goster"; no = 0; const v = Math.max(0.26, 0.6 - tur * 0.022); ui.bilgi(`${D.length} nota · Dinle`); D.forEach((q, i) => m.sonra(0.5 + i * v, () => { if (!bitti) cal(q, v * 0.6); })); m.sonra(0.55 + D.length * v, () => { dur = "sira"; ui.bilgi(`${D.length} nota · Sıra sende`); }); }
+  function yeni() { tur++; if (tur === 7 || tur === 12) { ekle(A.length); ui.mesaj("Koroya yeni üye!"); } D.push(Math.floor(rast(A.length))); goster(); }
+  function dok(i) { if (dur !== "sira" || bitti || i >= A.length) return; titre(12); if (D[no] === i) { cal(i, 0.25); no++; if (no >= D.length) { dur = "gecis"; const e = D.length * 10; skor += e; ui.skor(skor); zaf = 0.9; m.sonra(0.25, () => { E.basari(); m.konfeti(new T.Vector3(0, 2, 1), 20 + D.length * 5); ui.mesaj(`Bravo! +${e}`); }); m.sonra(1.3, yeni); } } else { A[i].h.ez(0.3); ses(130, 0.5, "sawtooth", 0.13, 90); titre([60, 40, 60]); m.sars(0.2); can--; ui.can(can, 3); if (can <= 0) { bitti = true; dur = "son"; return m.sonra(1.2, () => ui.bitti(skor, `${D.length - 1} notayı aklında tuttun`)); } ui.mesaj("Yanlış! Bir daha dinle"); dur = "gecis"; m.sonra(1.1, goster); } }
+  function dunya(dt) { zaf -= dt; for (const a of A) { a.h.kirp(dt); a.y -= dt; const y = a.y > 0; a.mt.emissiveIntensity = ara(a.mt.emissiveIntensity, y ? 0.9 : 0, yak(16, dt)); if (y || zaf > 0) a.h.sevin(m.z + a.i * 0.2); else a.h.bekle(m.z + a.i); a.p.position.y = ara(a.p.position.y, y ? 0.05 : 0.18, yak(20, dt)); a.h.bak(0, 0.7); } }
+  let ilk = true, tz = 0; ui.can(3, 3);
+  return { d: () => ({ bitti, skor, dur, sir: D[no], n: D.length }), dok, bosta(dt) { dunya(dt); tz -= dt; if (tz < 0) { tz = 0.5; A[Math.floor(rast(4))].y = 0.35; } }, adim(dt) { if (ilk) { ilk = false; m.sonra(0.4, yeni); } dunya(dt); }, bas(p) { let e = -1, u = 1e9; A.forEach((a) => { const q = uzak(m, p, a.x, 0.9, a.z); if (q < u) { u = q; e = a.i; } }); if (u < m.H * 0.12) dok(e); } };
+}

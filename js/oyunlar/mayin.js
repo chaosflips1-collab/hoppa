@@ -1,0 +1,33 @@
+/* Arı Tarlası: sayıları oku, arı kovanlarına basma */
+import { T, EGRI, kis, rast } from "../motor.js";
+import { M, R, ag, kutu, kure, silindir, torna, grup, tekle } from "../kit.js";
+import { zemin, susle, kahraman, etiket, karistir } from "../ortak.js";
+import { ses, E, titre, tirman, hisirti } from "../ses.js";
+
+const W = 7, H = 9, SR = ["", "#2f7de0", "#2fa34a", "#e8443f", "#7a3fd0", "#b5541e", "#1f9aa0", "#333", "#777"];
+export default function (m, ui, secim) {
+  const s = m.sahne; m.gok("#8fd8f5", "#fff0c0"); m.gunesYon.set(-5, 12, 4); m.golge(10); m.kamera([0, 16, 7], [0, 0, 0.4], 42, 3.95); zemin(s, 0x5a9845, -0.4);
+  s.add(ag(kutu(W + 0.6, 0.6, H + 0.6, 0.25), 0x8b5a34, 0, -0.32, 0)); susle(s, [[-4.6, -0.4, -5, 0], [4.6, -0.4, -4.4, 1], [-4.7, -0.4, 0, 3], [4.7, -0.4, 1.4, 4, 1.5], [-4.6, -0.4, 4.6, 5, 1.5], [2.6, -0.4, 6.2, 4, 1.5], [-2.8, -0.4, 6.3, 3]]); const h = kahraman(s, secim, "ayi", 0, -0.4, 6.1, 1); h.g.rotation.x = -0.7;
+  const kG = kutu(0.94, 0.5, 0.94, 0.14, 2), kM = M(0xffffff, { roughness: 0.6 }), I = new T.InstancedMesh(kG, kM, W * H), o = new T.Object3D(), c = new T.Color(); I.castShadow = I.receiveShadow = true; I.frustumCulled = false; s.add(I); const pg = new T.PlaneGeometry(0.8, 0.8);
+  const bayrak = () => tekle(grup(ag(silindir(0.04, 0.04, 0.8, 8), 0xffffff, 0, 0.6), (() => { const f = new T.Shape(); f.moveTo(0, 0); f.lineTo(0.5, -0.17); f.lineTo(0, -0.34); return ag(new T.ExtrudeGeometry(f, { depth: 0.05, bevelEnabled: false }), 0xff3f5f, 0.02, 0.98, 0); })()), 0.4);
+  const ari = () => { const g = grup(); const b = ag(kure(0.28, 16), 0xffc928, 0, 0.4); b.scale.z = 1.35; g.add(b); for (const z of [-0.12, 0.1]) { const t = ag(new T.TorusGeometry(0.26, 0.05, 8, 20), 0x2b1a12, 0, 0.4, z); g.add(t); } for (const x of [-1, 1]) { const k = ag(kure(0.18, 10), 0xffffff, x * 0.24, 0.68, -0.02); k.scale.set(1.2, 0.2, 0.8); k.rotation.z = x * 0.4; g.add(k, ag(kure(0.05, 8), 0x1c1420, x * 0.11, 0.46, 0.34)); } return tekle(g, 0.4); };
+  let K = [], ek = [], bol = 0, may = 8, can = 3, skor = 0, bitti = false, ilk = true, aciK = 0, bas = null, sevT = 0, gecis = false;
+  const kom = (i) => { const x = i % W, y = Math.floor(i / W), l = []; for (let a = -1; a < 2; a++) for (let b = -1; b < 2; b++) if ((a || b) && x + a >= 0 && y + b >= 0 && x + a < W && y + b < H) l.push((y + b) * W + x + a); return l; }, px = (i) => i % W - (W - 1) / 2, pz = (i) => Math.floor(i / W) - (H - 1) / 2;
+  function ciz(i) { const k = K[i]; o.position.set(px(i), k.y, pz(i)); o.updateMatrix(); I.setMatrixAt(i, o.matrix); const t = (i % W + Math.floor(i / W)) % 2; I.setColorAt(i, c.set(k.ac ? (t ? 0xe8cf9e : 0xf2ddb2) : t ? 0x62b04a : 0x74bf56)); I.instanceMatrix.needsUpdate = true; I.instanceColor.needsUpdate = true; }
+  function kur(n) { bol = n; may = Math.min(16, 7 + n * 2); ek.forEach((g) => s.remove(g)); ek = []; K = Array.from({ length: W * H }, () => ({ y: 0.15 })); K.forEach((_, i) => ciz(i)); ilk = true; aciK = 0; bilgi(); }
+  const bilgi = () => ui.bilgi(`Bölüm ${bol + 1} · ${may - K.filter((k) => k.by || (k.ac && k.m)).length} arı`);
+  function doldur(i) { const y = new Set([i, ...kom(i)]), l = karistir(K.map((_, j) => j).filter((j) => !y.has(j))).slice(0, may); l.forEach((j) => (K[j].m = true)); K.forEach((k, j) => (k.n = kom(j).filter((q) => K[q].m).length)); ilk = false; }
+  function goster(i, gc) { const k = K[i]; if (k.ac || k.by) return; k.ac = true; aciK++; m.sonra(gc, () => { m.gecis(0.2, (t) => { k.y = 0.15 - t * 0.28; ciz(i); }, EGRI.cikis); if (Math.random() < 0.5) m.patla(new T.Vector3(px(i), 0.4, pz(i)), [0x62b04a, 0x8b5a34], 3, 0.6, 0.8); if (k.n) { const y = ag(pg, etiket(String(k.n), SR[k.n], 190), px(i), 0.14, pz(i), false); y.rotation.x = -Math.PI / 2; s.add(y); ek.push(y); m.gecis(0.2, (t) => y.scale.setScalar(t + 0.001), EGRI.geri); } }); }
+  function ac(i) {
+    if (bitti || gecis) return; const k = K[i]; if (k.by) return; if (k.ac) { if (k.n && !k.m) { const l = kom(i); if (l.filter((q) => K[q].by || (K[q].ac && K[q].m)).length === k.n) l.filter((q) => !K[q].ac && !K[q].by).forEach(ac); } return; } if (ilk) doldur(i);
+    if (k.m) { k.ac = true; k.y = -0.13; ciz(i); const a = ari(); a.position.set(px(i), 0, pz(i)); s.add(a); ek.push(a); m.gecis(0.9, (t) => { a.position.y = Math.sin(t * 3.14) * 2; a.rotation.y = t * 12; }); can--; ui.can(can, 3); E.carp(); hisirti(0.6, 0.2, 260, 4); titre([60, 30, 60, 30, 60]); m.sars(0.3); ui.mesaj("Vızzz! Arı çıktı"); bilgi(); if (can <= 0) { bitti = true; K.forEach((q, j) => { if (q.m && !q.ac) m.sonra(0.3 + rast(0.8), () => { const b = ari(); b.position.set(px(j), 0.35, pz(j)); s.add(b); }); }); m.sonra(1.9, () => ui.bitti(skor, `${bol + 1}. tarlaya ulaştın`)); } return; }
+    const once = aciK, l = [[i, 0]], g = new Set([i]); while (l.length) { const [a, d] = l.shift(); goster(a, d * 0.035); if (!K[a].n) for (const b of kom(a)) if (!g.has(b) && !K[b].ac) { g.add(b); l.push([b, d + 1]); } } const n = aciK - once; skor += n * 5; ui.skor(skor); ses(420 + Math.min(20, n) * 20, 0.1, "triangle", 0.16, 600); titre(8); if (n > 8) { m.yazi(new T.Vector3(px(i), 1, pz(i)), "+" + n * 5, "#ffe14d", true); tirman(6); }
+    if (aciK >= W * H - may) { gecis = true; const e = 100 + bol * 50 + can * 20; skor += e; ui.skor(skor); sevT = 1.8; E.basari(); m.konfeti(new T.Vector3(0, 1, 0), 90, 1.4); ui.mesaj(`Tarla temiz! +${e}`); m.sonra(1.8, () => { gecis = false; kur(bol + 1); }); }
+  }
+  function isaret(i) { const k = K[i]; if (bitti || k.ac || gecis) return; titre(25); if (k.by) { s.remove(k.by); k.by = null; ses(500, 0.08, "sine", 0.12, 300); } else { const b = (k.by = bayrak()); b.position.set(px(i), 0.1, pz(i)); s.add(b); ek.push(b); m.gecis(0.22, (t) => b.scale.setScalar(t + 0.001), EGRI.geri); ses(520, 0.1, "square", 0.06, 800); } bilgi(); }
+  const hangi = (p) => { const q = m.isin(p, "y", 0.35), x = Math.round(q.x + (W - 1) / 2), y = Math.round(q.z + (H - 1) / 2); return x < 0 || y < 0 || x >= W || y >= H ? -1 : y * W + x; };
+  kur(0); ac(31); [3, 5, 44].forEach((i) => !K[i].ac && isaret(i)); let bs = true; ui.can(3, 3);
+  return { d: () => ({ bitti, skor, bol, can, gecis, ilk, K: K.map((k) => ({ ac: !!k.ac, by: !!k.by, m: !!k.m, n: k.n })) }), ac, isaret, kom, bosta(dt) { h.kirp(dt); h.bekle(m.z); },
+    adim(dt) { if (bs) { bs = false; skor = 0; ui.skor(0); m.isler = []; kur(0); } h.kirp(dt); sevT -= dt; if (sevT > 0) h.sevin(m.z); else h.bekle(m.z); if (bas && !bas.y) { bas.t += dt; if (bas.t > 0.38) { bas.y = true; isaret(bas.i); } } },
+    bas(p) { const i = hangi(p); bas = i < 0 ? null : { i, t: 0, id: p.id }; }, birak(p, q) { if (!bas || bas.id !== p.id) return; const b = bas; bas = null; if (!b.y && !q.iptal && hangi(p) === b.i) ac(b.i); } };
+}

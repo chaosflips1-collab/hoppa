@@ -34,7 +34,7 @@ export function ses(f, sure = 0.15, tip = "triangle", guc = 0.16, kay = 0) {
 export function hisirti(sure = 0.2, guc = 0.2, f = 1200, q = 0.8) { if (ayar.efekt && hazir()) gurultu(efektG, ac.currentTime, sure, guc, f, q); }
 const DIZI = [0, 2, 4, 7, 9, 12, 14, 16, 19, 21, 24];
 /* Seri uzadıkça tırmanan nota */
-export function tirman(n, guc = 0.17) { const f = 523.25 * Math.pow(2, DIZI[Math.min(DIZI.length - 1, Math.max(0, n))] / 12); ses(f, 0.28, "triangle", guc); ses(f * 2, 0.18, "sine", guc * 0.4); }
+export function tirman(n, guc = 0.17) { const f = 523.25 * Math.pow(2, DIZI[Math.min(DIZI.length - 1, Math.max(0, Math.round(n) || 0))] / 12); ses(f, 0.28, "triangle", guc); ses(f * 2, 0.18, "sine", guc * 0.4); }
 export const E = {
   tik() { ses(660, 0.07, "triangle", 0.1, 880); },
   zip() { ses(300, 0.18, "sine", 0.2, 720); },
