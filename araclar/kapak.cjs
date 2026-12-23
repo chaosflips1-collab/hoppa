@@ -2,6 +2,7 @@
 const { chromium } = require("playwright"), path = require("path"), fs = require("fs"), BOT = require("./bot.cjs"), srv = require("./sunucu.cjs"); const RES = path.join(__dirname, "..", "resim");
 /* sn: kaç saniye oynansın; kam: [konum], [bakış], açı */
 const POZ = {
+  karisik: { sn: 0, once: "o.poz();", kam: [[1.2, 0.8, 12.5], [0, 0.1, 0], 44] },
   boya: { sn: 0, kam: [[0.6, 8.6, 6.6], [0.1, 0, -0.6], 44] }, iz: { sn: 0, kam: [[0.5, 9.4, 6.6], [0.1, 0, -0.4], 44] }, bomba: { sn: 0, kam: [[0.3, 7.6, 9.2], [0, 0.6, 0.2], 44] }, pist: { sn: 0, once: "m.ilerle(2.4); m.gozler = null;", kam: "([o.poz(3, 8.5, 2.6, 3.4), o.poz(1, 1, 0.4, 0.8), 46])" },
   engel: { sn: 0, kam: [[1.2, 3.6, -3.2], [0.1, 0.5, -10], 48] }, sandalye: { sn: 0, kam: [[0.3, 7.4, 7.8], [0, 0.4, 0], 44] }, kale: { sn: 5, kam: [[0.5, 9.6, 8], [0, 0, 0.2], 46] }, ludo: { sn: 0, kam: [[0.4, 7.2, 5.6], [0, 0, -0.1], 46] },
   merdiven: { sn: 0, kam: [[0.4, 8.6, 5], [0, 0, -1], 46] }, mangala: { sn: 0, kam: [[0.3, 6.6, 5.4], [0, 0, 0.6], 46] }, dama: { sn: 0, kam: [[0.6, 6.4, 6.6], [0.2, 0, 0.2], 46] }, cevir: { sn: 0, kam: [[0.4, 6, 5.6], [0, 0, 0], 46] },

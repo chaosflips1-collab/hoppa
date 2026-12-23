@@ -1,7 +1,7 @@
 /* Google Play görselleri: node araclar/magaza.cjs [1/2] ; magaza/ klasörüne telefon ekranları (1080×1920) ve tanıtım görseli (1024×500) */
 const { chromium } = require("playwright"), path = require("path"), KOK = path.join(__dirname, ".."), C = path.join(KOK, "magaza");
 const BOT = require("./bot.cjs"), srv = require("./sunucu.cjs");
-const L = [["ana", "79 oyun tek yerde", "#ff5a4f"], ["dilim", "Savur, dilimle", "#7a3ff0", 5], ["sahil", "Trafiğe dalma", "#0a7f8f", 14], ["dusen", "Diz, doldur, sil", "#4a3fc0", 24], ["hokey", "Arkadaşınla kapış", "#1f5fe0", 9], ["burger", "Siparişler yetişsin", "#b8481c", 14], ["ludo", "4 kişiye kadar oynayın", "#c05a1c", 16], ["bomba", "Elinde patlamasın", "#c22b7c", 9]];
+const L = [["ana", "80 oyun tek yerde", "#ff5a4f"], ["dilim", "Savur, dilimle", "#7a3ff0", 5], ["sahil", "Trafiğe dalma", "#0a7f8f", 14], ["dusen", "Diz, doldur, sil", "#4a3fc0", 24], ["hokey", "Arkadaşınla kapış", "#1f5fe0", 9], ["burger", "Siparişler yetişsin", "#b8481c", 14], ["ludo", "4 kişiye kadar oynayın", "#c05a1c", 16], ["bomba", "Elinde patlamasın", "#c22b7c", 9]];
 (async () => {
   await new Promise((r) => srv.listen(0, r)); const U = `http://localhost:${srv.address().port}/`, b = await chromium.launch({ args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"] }), [i, n] = (process.argv[2] || "1/1").split("/").map(Number);
   const cer = await b.newPage({ viewport: { width: 1080, height: 1920 } });

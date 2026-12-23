@@ -4,12 +4,12 @@
 Hoppa: Mini Oyunlar
 
 ## Kısa açıklama (en çok 80 harf)
-79 mini oyun tek uygulamada. Tek başına ya da 2, 3, 4 kişi aynı telefonda oyna.
+80 mini oyun tek uygulamada. Tek başına ya da 2, 3, 4 kişi aynı telefonda oyna.
 
 ## Uzun açıklama
 Canın mı sıkıldı? Aç, dokun, oyna.
 
-Hoppa'da 79 küçük 3B oyun var. Üyelik yok, indirme bekleme yok. Oyunların çoğu bir iki dakika sürer, internetsiz de açılır.
+Hoppa'da 80 küçük 3B oyun var. Üyelik yok, indirme bekleme yok. Oyunların çoğu bir iki dakika sürer, internetsiz de açılır.
 
 ARKADAŞLARINLA AYNI TELEFONDA
 • 22 oyun iki kişiyle, 12'si 3 ve 4 kişiyle oynanır
