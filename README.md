@@ -13,6 +13,8 @@ Sonra tarayıcıda http://localhost:8080. Yayınlamak için klasör herhangi bir
 - `js/katalog.js`: oyun listesi, açıklamalar, yıldız eşikleri
 - `js/oyunlar/`: her oyun tek dosya
 - `js/motor.js`: çizim, dokunma, parçacık, gölge
+- `js/ekran.js`: çok kişilik oyunda ekranı cihaza sabitler (`ekran: "dik"` karşılıklı, `"yatay"` yan yana)
+- `js/parti.js`, `js/dolap.js`, `js/kese.js`, `js/giysi.js`: parti modu, dolap, altın ve görevler, kıyafetler
 - `js/kit.js`: karakterler, arabalar, ağaçlar, malzemeler
 - `js/ses.js`: ses efektleri ve müzik
 - `site/`: canlı sitenin köküne olduğu gibi çıkan dosyalar (gizlilik sayfası, lisanslar, ileride app-ads.txt)
@@ -35,6 +37,7 @@ Rekorlar, yıldızlar ve ayarlar yalnızca oynanan cihazın tarayıcısında sak
 ## Çok kişilik oyunlar
 
 - `js/cok.js`: 2-4 kişilik oyunların ortak kısmı (renkler, köşeler, puan tablosu, zar, tek kişide bilgisayar rakipler). Katalogda `cok: 4` ve `modlar` ile açılır.
+- `kol` parmağı çektiğin yöne gitme, `dugmeler` yan yana oynanan oyunların düğmeleri, `m.bol(n)` herkese ayrı görüş (bölünmüş ekran).
 - Aynı telefonda 3-4 kişi kendi rengindeki köşeye dokunur; `sirali: true` olanlar sırayla oynanır.
 
 ## Ayrı telefonlardan oynama (2-4 kişi)

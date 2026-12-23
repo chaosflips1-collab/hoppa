@@ -14,27 +14,31 @@
 <body>
 <div id="ana">
   <header class="tepe"><div class="ic">
-    <div class="ser"><span class="logo" role="img" aria-label="Hoppa"><span>h</span><span>o</span><span>p</span><span>p</span><span>a</span></span><span class="sayac" title="Topladığın yıldız"><svg class="ik" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17l-5.7 3.1 1.2-6.4L2.8 9.3l6.4-.8z"/></svg><span id="toplam">0 / 237</span></span></div>
+    <div class="ser"><span class="logo" role="img" aria-label="Hoppa"><span>h</span><span>o</span><span>p</span><span>p</span><span>a</span></span><span class="sayaclar"><a class="sayac" href="#dolap" title="Altının, dolabı aç"><svg class="ik altinIk" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#ffb400"/><circle cx="12" cy="12" r="7" fill="#ffd65c"/></svg><span id="altin">0</span></a><span class="sayac" title="Topladığın yıldız"><svg class="ik" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17l-5.7 3.1 1.2-6.4L2.8 9.3l6.4-.8z"/></svg><span id="toplam">0 / 237</span></span></span></div>
     <div class="afis"><div class="yazi"><h1>Canın mı sıkıldı? Bir el oyna</h1><p>Üyelik yok, beklemek yok. Dokun, oyna.</p><button class="dug" id="rast" type="button">Rastgele oyun aç</button></div><img src="resim/kadro.webp" alt="Hoppa kadrosu: tavuk, kedi, kurbağa, penguen, tavşan, ayı ve tilki" width="1400" height="700"></div>
   </div></header>
   <main>
     <div class="ic">
-      <section id="gunun" aria-label="Günün oyunu"></section>
+      <nav id="kapi" aria-label="Parti, görevler ve dolap">
+        <a href="#parti" class="partiK"><span><b>Parti Modu</b><small>2-4 kişi, tek telefon, bir kupa</small></span><img src="resim/parti.webp" alt="" width="520" height="300"></a>
+        <a href="#bugun" class="bugunK"><img src="resim/hediye.webp" alt="" width="220" height="220"><span><b>Bugün</b><small id="bugunNot">3 görev</small></span></a>
+        <a href="#dolap" class="dolapK"><img src="resim/dolap.webp" alt="" width="220" height="220"><span><b>Dolap</b><small>Şapka tak, karakter al</small></span></a>
+      </nav>
       <section id="uzakBant" aria-label="Ayrı telefondan oyna" hidden></section>
       <div class="cipler" id="cipler" role="group" aria-label="Kategoriler"></div>
       <section id="izgara" aria-label="Oyunlar"></section>
       <section id="sonBolum" hidden><h2 class="baslik">Son oynadıkların</h2><div class="yatay" id="son"></div></section>
     </div>
-    <section class="kadro"><div class="ic"><h2>Kadronu kur</h2><p>Seçtiğin karakter oyunlarda seninle oynar. Seçmezsen her oyunun kendi kahramanı çıkar. <span id="kadroNot"></span></p><div class="yatay" id="kadro"></div></div></section>
+    <section class="kadro"><div class="ic"><h2>Kadronu kur</h2><p>Seçtiğin karakter oyunlarda seninle oynar. Seçmezsen her oyunun kendi kahramanı çıkar. <span id="kadroNot"></span></p><div class="yatay" id="kadro"></div><a class="dug" href="#dolap">Dolabı aç</a></div></section>
   </main>
   <footer><div class="ic"><span class="logo" aria-hidden="true">hoppa</span><span>Rekorların ve yıldızların bu cihazda saklanır.</span><a href="gizlilik.html">Gizlilik</a></div></footer>
 </div>
 <section id="oyun" hidden aria-label="Oyun">
   <div id="sahne"></div>
   <div class="hud"><div class="sat"><button class="yuvar" id="geri" type="button" aria-label="Geri"><svg class="ik" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-    <div class="ort"><div id="skor">0</div><div class="hap"><span id="karsi" hidden></span><span id="sure" hidden></span><span id="can" role="img" hidden></span><span id="bilgi" hidden></span><span id="seri" hidden></span></div></div>
-    <button class="yuvar" id="mola" type="button" aria-label="Mola"><svg class="ik" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4.200" height="14" rx="1.600"/><rect x="13.800" y="5" width="4.200" height="14" rx="1.600"/></svg></button></div>
-    <div id="mesaj" aria-live="polite"></div><div id="bolge" aria-hidden="true" hidden></div><div id="uzakNot" aria-live="polite" hidden></div></div>
+    <div class="ort"><div id="skor">0</div><div class="hap"><span id="karsi" hidden></span><span id="hedefHud" hidden></span><span id="sure" hidden></span><span id="can" role="img" hidden></span><span id="bilgi" hidden></span><span id="seri" hidden></span></div></div>
+    <span id="kese"><svg class="ik altinIk" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#ffb400"/><circle cx="12" cy="12" r="7" fill="#ffd65c"/></svg><b>0</b></span><button class="yuvar" id="mola" type="button" aria-label="Mola"><svg class="ik" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4.200" height="14" rx="1.600"/><rect x="13.800" y="5" width="4.200" height="14" rx="1.600"/></svg></button></div>
+    <div id="mesaj" aria-live="polite"></div><div id="mesaj2" aria-hidden="true"></div><div id="bolge" aria-hidden="true" hidden></div><div id="uzakNot" aria-live="polite" hidden></div></div>
   <div class="perde bos" id="perde"></div>
 </section>
 <script type="module" src="js/app.js"></script>

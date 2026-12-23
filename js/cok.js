@@ -6,7 +6,7 @@ export const TK = [{ ad: "Mavi", r: 0x2f7de0 }, { ad: "Kırmızı", r: 0xff4d63 
 const SIRA = ["kedi", "penguen", "tavsan", "kurbaga", "tavuk", "ayi", "tilki", "kostebek"];
 /* tekN: tek kişilikte bilgisayarla birlikte kaç oyuncu; hedef: kaç el alan maçı kazanır */
 export function takim(m, ui, secim, { tekN = 4, hedef = 3, can = 3 } = {}) {
-  const cok = secim.mod === "iki", n = cok ? secim.n || 2 : tekN, ist = secim.kr || [secim.karakter, secim.karakter2], tur = [];
+  const cok = secim.mod === "iki", n = cok ? secim.n || 2 : tekN, HED = secim.kisa ? Math.min(2, hedef) : hedef, ist = secim.kr || [secim.karakter, secim.karakter2], tur = [];
   for (let i = 0; i < n; i++) { const t = ist[i]; tur.push(t && HAYVAN[t] && !tur.includes(t) ? t : SIRA.find((q) => !tur.includes(q) && !ist.includes(q))); }
   const S = Array(n).fill(0), k = {
     cok, n, tur, S, el: 0, skor: 0, can, bitti: false, ben: secim.ben || 0, renk: (i) => TK[i].r,
@@ -20,7 +20,7 @@ export function takim(m, ui, secim, { tekN = 4, hedef = 3, can = 3 } = {}) {
     /* El bitti. kz: kazanan ya da -1. Çok kişide hedefe varan maçı alır; tek kişide kazanmak puan, kaybetmek can */
     elSonu(kz, sonra, ek = 0) {
       if (k.bitti) return; k.el++;
-      if (cok) { if (kz >= 0) S[kz]++; E.basari(); ui.mesaj(kz < 0 ? "Berabere!" : `${TK[kz].ad} aldı!`); if (kz >= 0 && S[kz] >= hedef) return k.son(kz); return m.sonra(1.9, sonra); }
+      if (cok) { if (kz >= 0) S[kz]++; E.basari(); ui.mesaj(kz < 0 ? "Berabere!" : `${TK[kz].ad} aldı!`); if (kz >= 0 && S[kz] >= HED) return k.son(kz); return m.sonra(1.9, sonra); }
       if (kz === 0) { const e = 100 + S[0] * 40 + Math.round(ek); S[0]++; k.puanEkle(e); E.basari(); ui.mesaj(`Kazandın! +${e}`); }
       else if (kz < 0) { k.puanEkle(ek / 2 + 30); E.islik(); ui.mesaj("Berabere!"); } else { k.puanEkle(ek / 2); k.can--; k.canlar(); E.uzgun(); ui.mesaj(can > 1 ? `${k.ad(kz)} aldı!` : `${k.ad(kz)} kazandı`); if (k.can <= 0) { k.bitti = true; return m.sonra(1.8, () => ui.bitti(k.skor, `${S[0]} el kazandın`)); } }
       m.sonra(1.9, sonra);
@@ -30,6 +30,36 @@ export function takim(m, ui, secim, { tekN = 4, hedef = 3, can = 3 } = {}) {
   };
   return k;
 }
+/* Görünmez kumanda kolu: parmağını kendi alanında nereye koyarsan orası orta olur, çektiğin yöne gider.
+   Yön dünyada ölçülür (0 = +z, a = x'e doğru); çevrilmiş ekranda ve ayrı telefonda da doğru kalır */
+export function kol(m, kim) {
+  const P = new Map(), A = [], T4 = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }, W4 = { KeyA: [-1, 0], KeyD: [1, 0], KeyW: [0, -1], KeyS: [0, 1] };
+  const sil = (q) => { if (q.e) q.e.remove(); };
+  return {
+    yon: (i) => A[i], unut(i) { A[i] = undefined; }, tutuyor: (i) => [...P.values()].some((q) => q.i === i), sifir() { P.forEach(sil); P.clear(); A.length = 0; },
+    bas(p) { const i = kim(p), w = m.isin(p, "y", 0), q = { i, x: w.x, z: w.z, px: p.px, py: p.py }; if (p.o === undefined) { q.e = document.createElement("i"); q.e.className = "kol r" + i; q.e.style.translate = `${p.px}px ${p.py}px`; q.e.append(document.createElement("i")); m.yaziKat.append(q.e); } P.set(p.id, q); return i; },
+    surukle(p) {
+      const q = P.get(p.id); if (!q) return; const w = m.isin(p, "y", 0), dx = w.x - q.x, dz = w.z - q.z, d = Math.hypot(dx, dz); if (d > 0.22) A[q.i] = Math.atan2(dx, dz); if (d > 1.1) { q.x = w.x - dx / d * 1.1; q.z = w.z - dz / d * 1.1; }
+      if (q.e) { const ex = p.px - q.px, ey = p.py - q.py, u = Math.hypot(ex, ey), b = Math.min(1, 40 / (u || 1)); if (u > 58) { q.px = p.px - ex / u * 58; q.py = p.py - ey / u * 58; q.e.style.translate = `${q.px}px ${q.py}px`; } q.e.firstChild.style.translate = `${ex * b}px ${ey * b}px`; }
+    },
+    birak(p) { const q = P.get(p.id); if (!q) return -1; sil(q); P.delete(p.id); return q.i; },
+    tus(k, i, cok) { const v = T4[k] || W4[k]; if (!v) return -1; const j = W4[k] && cok ? 1 : i; A[j] = Math.atan2(v[0], v[1]); return j; }
+  };
+}
+/* Yan yana oynanan yatay oyunlar: her oyuncunun kendi yarısında sol, sağ ve zıpla. Dokunma alanı görünen düğmeden geniştir */
+export function dugmeler(m, iki, kim) {
+  const P = new Map(), bol = (p) => { const f = (p.x + 1) / 2, yarim = iki && p.o === undefined, i = p.o !== undefined ? p.o : yarim && f > 0.5 ? 1 : 0, u = yarim ? (f % 0.5) * 2 : f, e = yarim ? [0.31, 0.62] : [0.2, 0.42]; return { i, t: u < e[0] ? "sol" : u < e[1] ? "sag" : "zipla" }; }; let D = [];
+  const isik = () => D.forEach((d) => d.e.classList.toggle("ac", [...P.values()].some((q) => q.i === d.i && q.t === d.t)));
+  return {
+    ciz(ben) { D.forEach((d) => d.e.remove()); D = []; const yarim = iki && ben === undefined; for (const i of yarim ? [0, 1] : [ben || 0]) { const b = document.createElement("div"); b.className = `dugmeler r${i}` + (yarim ? " yarim" : ""); if (yarim) b.style.left = i * 50 + "%"; for (const [t, y] of [["sol", "‹"], ["sag", "›"], ["zipla", "Zıpla"]]) { const e = document.createElement("i"); e.className = t; e.textContent = y; b.append(e); D.push({ e, i, t }); } m.yaziKat.append(b); } },
+    git(i) { let y = 0; for (const q of P.values()) if (q.i === i && q.t !== "zipla") y = q.t === "sol" ? -1 : 1; return y; },
+    bas(p) { const q = bol(p); P.set(p.id, q); isik(); return q; },
+    surukle(p) { const e = P.get(p.id); if (!e || e.t === "zipla") return; const q = bol(p); if (q.i === e.i && q.t !== "zipla") { e.t = q.t; isik(); } },
+    birak(p) { P.delete(p.id); isik(); }, tus(id, i, t) { P.set(id, { i, t }); isik(); }, tusBirak(id) { P.delete(id); isik(); }, sifir() { P.clear(); isik(); }
+  };
+}
+/* Açıyı hedefe en çok h kadar çevir */
+export const don = (a, b, h) => { const f = Math.atan2(Math.sin(b - a), Math.cos(b - a)); return a + Math.max(-h, Math.min(h, f)); };
 /* "Hazır, başla!" sayımı */
 export function say(m, ui, ses, f) { ["Hazır", "Başla!"].forEach((t, i) => m.sonra(0.4 + i * 0.8, () => { ui.mesaj(t); ses(i ? 880 : 440, i ? 0.3 : 0.12, "square", 0.07); if (i) f(); })); }
 /* Üç boyutlu zar: at(deger, sonra) yuvarlar, üstte deger kalır */

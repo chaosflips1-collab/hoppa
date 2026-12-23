@@ -16,6 +16,8 @@ export const EGRI = {
 /* Uzaktaki yol yalnızca çizimde bükülür; oyun hesabı düz kalır */
 export const bukum = { egim: { value: new T.Vector2() }, uzak: { value: 14 } };
 
+/* Yalnız çizimde kullanılan sarsıntı: oyunun zarına dokunmaz */
+const sal = (s) => Math.sin(performance.now() * 0.09) * s;
 const _v = new T.Vector3(), _w = new T.Vector3(), _o = new T.Object3D(), _c = new T.Color();
 
 export class Motor {
@@ -31,7 +33,7 @@ export class Motor {
     this.cam = new T.PerspectiveCamera(45, 1, 0.1, 260);
     this.kamPos = new T.Vector3(); this.kamBak = new T.Vector3();
     this.cevre = this._studyo();
-    this.oyun = null; this.oynuyor = false; this.acik = false; this._son = 0;
+    this.donus = 0; this.oyun = null; this.oynuyor = false; this.acik = false; this._son = 0;
     this._ro = new ResizeObserver(() => this.boyut()); this._ro.observe(kap);
     this._girdi(); this.sifirla(); this.boyut();
     this._kare = this._kare.bind(this);
@@ -51,7 +53,7 @@ export class Motor {
       if (this.gunes) this.gunes.dispose();
       if (this.sahne.background && this.sahne.background.dispose) this.sahne.background.dispose();
     }
-    this.yaziKat.textContent = "";
+    this.yaziKat.textContent = ""; this.gozler = null;
     const s = this.sahne = new T.Scene(); s.environment = this.cevre; s.environmentIntensity = 0.5;
     this.gokIsik = new T.HemisphereLight(0xffffff, 0xcbb7a0, 1.12); s.add(this.gokIsik);
     const g = this.gunes = new T.DirectionalLight(0xfff0d6, 2.3); g.castShadow = true; g.shadow.mapSize.set(1024, 1024); g.shadow.bias = -0.0004; g.shadow.normalBias = 0.035; g.shadow.radius = 4;
@@ -63,11 +65,11 @@ export class Motor {
   }
   golge(a, on = a, arka = a) { const c = this.gunes.shadow.camera; c.left = -a; c.right = a; c.top = arka; c.bottom = -on; c.near = 1; c.far = 60; c.updateProjectionMatrix(); this.gunesYer(0, 0, 0); }
   gunesYer(x, y, z) { this.gunes.target.position.set(x, y, z); this.gunes.position.set(x, y, z).addScaledVector(this.gunesYon, 2); }
-  /* en: hedefte yatayda görünmesi gereken yarı genişlik; dar ekranda görüş açısı buna göre açılır */
+  /* en, boy: hedefte görünmesi gereken yarı genişlik ve yarı yükseklik. boy verilirse ekrana tam oturur, verilmezse fov en dar açıdır */
   kamera(p, b, fov = 45, en = 0, boy = 0) { this.kamPos.set(...p); this.kamBak.set(...b); this.kFov = fov; this.kEn = en; this.kBoy = boy; this.kUz = this.kamPos.distanceTo(this.kamBak); this._kam(); }
   _kam() {
     const c = this.cam; c.aspect = (this.W || 9) / (this.H || 16);
-    let y = Math.tan(this.kFov * Math.PI / 360); if (this.kEn) y = Math.max(y, this.kEn / (this.kUz * c.aspect));
+    let y = Math.tan(this.kFov * Math.PI / 360); if (this.kEn) y = Math.max(this.kBoy ? this.kBoy / this.kUz : y, this.kEn / (this.kUz * c.aspect));
     c.fov = Math.min(100, Math.atan(y) * 360 / Math.PI); c.updateProjectionMatrix(); this._kamYer();
   }
   _kamYer() {
@@ -168,14 +170,26 @@ export class Motor {
     if (this.oyun) { if (this.oynuyor) this.oyun.adim(dt); else if (this.oyun.bosta) this.oyun.bosta(dt); }
     this._parcaAdim(dt); this._kamYer(); this._yaziAdim(dt);
   }
-  ciz() { this.r.render(this.sahne, this.cam); }
+  /* Bölünmüş ekran: herkese kendi görüşü. Üsttekiler ters durur, karşında oturan düz görür. n=1 tam ekran.
+     Dönen listede her görüşün p (kamera), b (baktığı yer), g (gölgenin ortası) alanını oyun günceller; e: üstüne yazı konan kutu */
+  bol(n, fov = 58) {
+    const Y = n === 1 ? [[0, 0, 1, 1]] : n === 2 ? [[0, 0, 1, 0.5], [0, 0.5, 1, 0.5, 1]] : n === 3 ? [[0, 0, 0.5, 0.5], [0.5, 0, 0.5, 0.5], [0, 0.5, 1, 0.5, 1]] : [[0, 0, 0.5, 0.5], [0.5, 0, 0.5, 0.5], [0, 0.5, 0.5, 0.5, 1], [0.5, 0.5, 0.5, 0.5, 1]];
+    if (this.gozler) for (const g of this.gozler) g.e.remove();
+    this.gozler = Y.map(([x, y, w, h, ters]) => { const e = document.createElement("div"); e.className = "goz" + (ters ? " ters" : "") + (n > 1 ? " bolunmus" : "") + (w < 1 ? " dar" : ""); e.style.cssText = `left:${x * 100}%;bottom:${y * 100}%;width:${w * 100}%;height:${h * 100}%`; this.yaziKat.append(e); const c = new T.PerspectiveCamera(fov, 1, 0.1, 260); if (ters) c.up.set(0, -1, 0); return { c, e, x, y, w, h, ters: !!ters, fov, p: new T.Vector3(0, 4, 8), b: new T.Vector3(), g: new T.Vector3() }; }); return this.gozler;
+  }
+  ciz() {
+    if (!this.gozler) return this.r.render(this.sahne, this.cam); const r = this.r, W = this.W, H = this.H; r.setScissorTest(true);
+    for (const g of this.gozler) { const c = g.c, a = g.w * W / (g.h * H), t = Math.tan(g.fov * Math.PI / 360); c.aspect = a; c.fov = Math.min(96, Math.atan(Math.max(t, t * 0.72 / a)) * 360 / Math.PI); c.updateProjectionMatrix(); c.position.copy(g.p); if (this.sarsinti > 0.001) c.position.y += sal(this.sarsinti); c.lookAt(g.b); this.gunesYer(g.g.x, g.g.y, g.g.z); r.setViewport(g.x * W, g.y * H, g.w * W, g.h * H); r.setScissor(g.x * W, g.y * H, g.w * W, g.h * H); r.render(this.sahne, c); }
+    r.setScissorTest(false); r.setViewport(0, 0, W, H);
+  }
   /* Test: gerçek zamandan bağımsız ilerlet */
   ilerle(sn, f) { const d = 1 / 60; for (let t = 0; t < sn; t += d) { f && f(d); this.adim(d); } this.ciz(); }
 
   /* ---- girdi ---- */
   _girdi() {
     const P = new Map(), k = this.kap;
-    const yap = (e) => { const r = k.getBoundingClientRect(), px = e.clientX - r.left, py = e.clientY - r.top; return { px, py, x: px / r.width * 2 - 1, y: 1 - py / r.height * 2, id: e.pointerId }; };
+    /* Oyun ekranı dönük durabilir (ekran.js): dokunuşu ortadan geri çevir */
+    const yap = (e) => { const r = k.getBoundingClientRect(), a = this.donus * Math.PI / 180, c = Math.cos(a), s = Math.sin(a), dx = e.clientX - r.left - r.width / 2, dy = e.clientY - r.top - r.height / 2, W = k.clientWidth, H = k.clientHeight, px = dx * c + dy * s + W / 2, py = dy * c - dx * s + H / 2; return { px, py, x: px / W * 2 - 1, y: 1 - py / H * 2, id: e.pointerId }; };
     const ver = (ad, ...a) => { if (this.girdiYolu) return this.girdiYolu(ad, a); if (this.oynuyor && this.oyun && this.oyun[ad]) this.oyun[ad](...a); };
     k.addEventListener("pointerdown", (e) => {
       if (e.target !== this.r.domElement) return; e.preventDefault();

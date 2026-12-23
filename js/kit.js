@@ -88,25 +88,33 @@ export const HAYVAN = {
   tavsan: { ad: "Pamuk", renk: 0xffb3c7, karin: 0xffffff, ayak: 0xffffff, yildiz: 16 },
   ayi: { ad: "Bal", renk: 0xa5673b, karin: 0xe9c08f, ayak: 0x7d4a27, yildiz: 23 },
   tilki: { ad: "Kızıl", renk: 0xe8552d, karin: 0xfff3e2, ayak: 0x4a2a20, yildiz: 30 },
-  kostebek: { ad: "Kazma", renk: 0x7a5a50, karin: 0xc9a797, ayak: 0xffa9a0, yildiz: 99 }
+  kostebek: { ad: "Kazma", renk: 0x7a5a50, karin: 0xc9a797, ayak: 0xffa9a0, yildiz: 99 },
+  /* Dolaptan altınla alınanlar: gövdesi kalip'tan, rengi kendinden */
+  civciv: { ad: "Civciv", kalip: "tavuk", renk: 0xffd93b, karin: 0xfff2b0, ayak: 0xff8a1c },
+  zifir: { ad: "Zifir", kalip: "kedi", renk: 0x3a3448, karin: 0x8d84a3, ayak: 0xf4efff, goz: 0xffe27a, cizgi: "#262032" },
+  kutup: { ad: "Buz", kalip: "tilki", renk: 0xe6f2fb, karin: 0xffffff, ayak: 0x7fa6c4 },
+  panda: { ad: "Ponpon", kalip: "ayi", renk: 0xffffff, karin: 0xf1f1f4, ayak: 0x2e2a36, koyu: 0x2e2a36 }
 };
+/* Oyuncunun karakterine dolaptaki kıyafet giydirilir: o karakterden sahneye ilk çıkana, yalnız bir kez */
+export const giyim = { tur: "", l: [], var: false, yap: null };
 /* Post dokusu: karın, yanak ve yüz maskesi boyanır. u=0.5 yüzün ortası, v=yükseklik/1.5 */
 const deriler = new Map();
 function deri(tur, t) {
-  const k = tur + t.renk + t.karin; if (deriler.has(k)) return deriler.get(k); const h = (c) => "#" + c.toString(16).padStart(6, "0");
+  const k = tur + t.ad + t.renk + t.karin; if (deriler.has(k)) return deriler.get(k); const h = (c) => "#" + c.toString(16).padStart(6, "0");
   const d = dokuYap(1024, 512, (x) => {
     const el = (u, y, a, b, c, r = 0) => { x.fillStyle = c; x.beginPath(); x.ellipse(512 + u, 512 - y / 1.5 * 512, a, b, r, 0, 7); x.fill(); }; x.fillStyle = h(t.renk); x.fillRect(0, 0, 1024, 512);
     el(0, 0.46, 118, 122, h(t.karin));
     if (tur === "penguen") { el(-52, 1.08, 74, 78, "#fff"); el(52, 1.08, 74, 78, "#fff"); el(0, 0.92, 100, 62, "#fff"); }
     if (tur === "tilki") { el(-104, 0.86, 74, 58, h(t.karin), -0.35); el(104, 0.86, 74, 58, h(t.karin), 0.35); }
-    if (tur === "kedi") { x.fillStyle = "#d9762a"; for (const [u, w, b] of [[0, 13, 62], [-44, 11, 44], [44, 11, 44]]) { x.beginPath(); x.roundRect(512 + u * 1.3 - w, 22, w * 2, b, w); x.fill(); } for (const s of [-1, 1]) for (const y of [0.55, 0.72]) { x.beginPath(); x.roundRect(512 + s * 250 - 56, 512 - y / 1.5 * 512 - 11, 112, 22, 11); x.fill(); } }
+    if (tur === "kedi") { x.fillStyle = t.cizgi || "#d9762a"; for (const [u, w, b] of [[0, 13, 62], [-44, 11, 44], [44, 11, 44]]) { x.beginPath(); x.roundRect(512 + u * 1.3 - w, 22, w * 2, b, w); x.fill(); } for (const s of [-1, 1]) for (const y of [0.55, 0.72]) { x.beginPath(); x.roundRect(512 + s * 250 - 56, 512 - y / 1.5 * 512 - 11, 112, 22, 11); x.fill(); } }
+    if (t.koyu) for (const s of [-1, 1]) el(s * 122, 1.07, 84, 92, h(t.koyu), s * 0.45);
     const ku = tur === "kurbaga"; for (const s of [-1, 1]) el(s * 112, ku ? 1.0 : 0.88, 25, 19, "#ff8f9c");
   });
   deriler.set(k, d); return d;
 }
 export function hayvan(tur, ek = {}) {
-  const t = { ...HAYVAN[tur], ...ek }, kok = new T.Group(), gv = new T.Group(); kok.add(gv);
-  const post = R(t.renk, 0.55), kar = R(t.karin, 0.6), siyah = R(0x1c1420, 0.15), ayakM = R(t.ayak, 0.5), beyaz = R(0xffffff, 0.2);
+  const ad = tur, t = { ...HAYVAN[tur], ...ek }; if (t.kalip) tur = t.kalip; const kok = new T.Group(), gv = new T.Group(); kok.add(gv);
+  const post = R(t.renk, 0.55), kar = R(t.karin, 0.6), siyah = R(0x1c1420, 0.15), ayakM = R(t.ayak, 0.5), beyaz = R(t.goz || 0xffffff, 0.2), uc = t.koyu ? R(t.koyu, 0.55) : post;
   // Gövde: tek parça yumurta
   const P = [[0, 0], [0.34, 0.02], [0.54, 0.14], [0.645, 0.4], [0.655, 0.66], [0.6, 0.98], [0.5, 1.22], [0.34, 1.4], [0.16, 1.48], [0, 1.5]];
   const egri = new T.SplineCurve(P.map((p) => new T.Vector2(p[0], p[1]))).getPoints(30); egri[0].x = egri[30].x = 0.0001;
@@ -124,9 +132,10 @@ export function hayvan(tur, ek = {}) {
     e.position.set(s * gx, gy, gz); e.rotation.set(ust ? 0 : -0.3, s * 0.3, 0, "YXZ"); gv.add(e); return { e, b, p, z: b.position.z, pz: p.position.z };
   });
   // Yüz
+  let ibik = null;
   if (tur === "tavuk" || tur === "penguen") {
     const g = ag(new T.ConeGeometry(0.13, 0.3, 18), R(0xff9f1c, 0.35), 0, 0.93, 0.69); g.rotation.x = Math.PI / 2; g.scale.set(1.2, 1, 0.75); gv.add(g);
-    if (tur === "tavuk") { [[0, 1.55, 0.12, 0.13], [0, 1.6, -0.06, 0.15], [0, 1.5, -0.22, 0.12]].forEach((q) => gv.add(ag(kure(q[3], 16), R(0xe63946, 0.4), q[0], q[1], q[2]))); const s = ag(kure(0.09, 12), R(0xe63946, 0.4), 0, 0.77, 0.66); s.scale.set(0.8, 1.2, 0.7); gv.add(s); }
+    if (tur === "tavuk") { gv.add(ibik = grup(...[[0, 1.55, 0.12, 0.13], [0, 1.6, -0.06, 0.15], [0, 1.5, -0.22, 0.12]].map((q) => ag(kure(q[3], 16), R(0xe63946, 0.4), q[0], q[1], q[2])))); const s = ag(kure(0.09, 12), R(0xe63946, 0.4), 0, 0.77, 0.66); s.scale.set(0.8, 1.2, 0.7); gv.add(s); }
   } else if (ust) agiz(1.08, 0.3, 0.1);
   else {
     const mz = ag(kure(0.2, 22), kar, 0, 0.93, 0.55); mz.scale.set(1.2, 0.8, 0.75); gv.add(mz); const pem = tur !== "ayi" && tur !== "tilki", b = tur === "kostebek" ? 0.12 : 0.07;
@@ -137,7 +146,7 @@ export function hayvan(tur, ek = {}) {
   const kul = (s, m) => { m.position.x *= s; gv.add(m); kulak.push(m); return m; };
   if (tur === "kedi" || tur === "tilki") for (const s of [-1, 1]) { const k = grup(ag(new T.ConeGeometry(0.2, 0.42, 18), post), ag(new T.ConeGeometry(0.12, 0.28, 14), R(tur === "tilki" ? 0x4a2a20 : 0xffa7b0, 0.6), 0, -0.02, 0.09)); k.position.set(0.33, 1.44, 0); k.rotation.z = -s * 0.34; kul(s, k); }
   if (tur === "tavsan") for (const s of [-1, 1]) { const k = grup(ag(kapsul(0.12, 0.55), post, 0, 0.36), ag(kapsul(0.065, 0.44), R(0xff7f9f, 0.6), 0, 0.36, 0.075)); k.position.set(0.19, 1.36, 0); k.rotation.z = -s * 0.16; kul(s, k); }
-  if (tur === "ayi") for (const s of [-1, 1]) { const k = grup(ag(kure(0.19, 16), post), ag(kure(0.11, 12), kar, 0, 0, 0.11)); k.position.set(0.4, 1.36, 0); kul(s, k); }
+  if (tur === "ayi") for (const s of [-1, 1]) { const k = grup(ag(kure(0.19, 16), uc), ag(kure(0.11, 12), t.koyu ? uc : kar, 0, 0, 0.11)); k.position.set(0.4, 1.36, 0); kul(s, k); }
   if (tur === "kostebek") for (const s of [-1, 1]) { const k = ag(kure(0.1, 12), post, 0.43, 1.26, 0); kul(s, k); }
   // Kuyruk
   let kuyruk = null;
@@ -148,12 +157,12 @@ export function hayvan(tur, ek = {}) {
   if (kuyruk) gv.add(kuyruk);
   // Kollar, bacaklar
   const kanat = tur === "tavuk" || tur === "penguen";
-  const kol = [-1, 1].map((s) => { const k = grup(), m = kanat ? ag(kure(0.3, 16), post, 0, -0.2, 0) : ag(kapsul(0.1, 0.24), post, 0, -0.17, 0); if (kanat) m.scale.set(0.34, 1, 0.68); k.add(m); if (!kanat) k.add(ag(kure(0.115, 12), ayakM, 0, -0.34, 0)); k.position.set(s * 0.6, 0.82, 0.02); k.rotation.z = s * 0.35; gv.add(k); return { k, s }; });
+  const kol = [-1, 1].map((s) => { const k = grup(), m = kanat ? ag(kure(0.3, 16), post, 0, -0.2, 0) : ag(kapsul(0.1, 0.24), uc, 0, -0.17, 0); if (kanat) m.scale.set(0.34, 1, 0.68); k.add(m); if (!kanat) k.add(ag(kure(0.115, 12), ayakM, 0, -0.34, 0)); k.position.set(s * 0.6, 0.82, 0.02); k.rotation.z = s * 0.35; gv.add(k); return { k, s }; });
   const bacak = [-1, 1].map((s) => { const k = grup(), a = ag(kure(0.18, 16), ayakM, 0, 0.09, 0.08); a.scale.set(0.9, 0.55, 1.35); k.add(a); k.position.set(s * 0.26, 0, 0); kok.add(k); return { k, s }; });
   gv.position.y = 0.12;
   let kirpT = rast(1, 4), kirpik = 1;
   const h = {
-    g: kok, gv, kol, bacak, goz, kulak, kuyruk, tur, renk: t.renk,
+    g: kok, gv, kol, bacak, goz, kulak, kuyruk, ibik, tur: ad, kalip: tur, renk: t.renk,
     /* faz: adım, h: koşu şiddeti 0–1 */
     yuru(faz, s = 1) {
       gv.position.y = 0.16 + Math.abs(Math.sin(faz)) * 0.2 * s; gv.rotation.x = 0.16 * s; gv.rotation.z = Math.sin(faz) * 0.09 * s;
@@ -170,6 +179,7 @@ export function hayvan(tur, ek = {}) {
     bak(x, y) { for (const g of goz) { g.b.position.x = x * 0.055; g.b.position.y = y * 0.06; g.p.position.x = x * 0.055 + 0.035; g.p.position.y = y * 0.06 + 0.05; } },
     kirp(dt) { kirpT -= dt; if (kirpT < 0) kirpT = rast(1.6, 4.5); kirpik = kirpT < 0.12 ? 0.12 : 1; for (const g of goz) g.e.scale.y = kirpik; }
   };
+  if (giyim.yap && giyim.tur === ad && !giyim.var) { giyim.var = true; giyim.yap(h, giyim.l); }
   h.bekle(0); return h;
 }
 /* Etiket gibi yüzen altın */

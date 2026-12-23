@@ -23,7 +23,7 @@ export default function (m, ui, secim) {
   function rakip(n) { if (kh) s.remove(kh.g); kh = hayvan(RAK[n % 5][0]); kh.g.scale.setScalar(1.2); kh.g.position.set(0, -0.55, -L - 1.25); if (iki) kh.g.visible = false; s.add(kh.g); }
   rakip(0);
   // Skor levhası masanın yanında
-  const HED = iki ? 5 : 3; let ga = 0, gb = 0, skor = 0, durum = "bekle", bekT = 0.8, bitti = false, dur = 0, geri = 0, px0 = 0, pz0 = 0, nese = 0, aiT = 0, aiH = 0;
+  const HED = secim.kisa || !iki ? 3 : 5; let ga = 0, gb = 0, skor = 0, durum = "bekle", bekT = 0.8, bitti = false, dur = 0, geri = 0, px0 = 0, pz0 = 0, nese = 0, aiT = 0, aiH = 0;
   function sifir(yon) { pak.x = 0; pak.z = yon * 1.2; pak.vx = pak.vz = 0; durum = "bekle"; bekT = 0.7; pakG.visible = true; m.gecis(0.3, (k) => pakG.scale.setScalar(Math.max(0.01, k)), EGRI.geri); for (const q of iz) q.position.set(0, q.position.y, 99); }
   function yerlestir() { A.hx = A.x = 0; A.hz = A.z = L - 1; B.hx = B.x = 0; B.hz = B.z = -L + 1; } yerlestir(); sifir(iki ? sec([-1, 1]) : 1);
   const yazSkor = () => ui.karsi(iki ? "Mavi" : "Sen", ga, iki ? "Kırmızı" : HAYVAN[RAK[tur % 5][0]].ad, gb);
