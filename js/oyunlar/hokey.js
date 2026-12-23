@@ -67,7 +67,7 @@ export default function (m, ui, secim) {
       if (durum === "oyun") { if (Math.hypot(pak.x - px0, pak.z - pz0) > 0.55) { px0 = pak.x; pz0 = pak.z; dur = 0; } else { dur += dt; if (dur > (pak.z < 0 && !iki ? 0.9 : 3.5)) { dur = 0; geri = 0.7; pak.vx = -pak.x * 1.5 + rast(-0.5, 0.5); pak.vz = -Math.sign(pak.z || 1) * rast(2.2, 3.6); } } } else dur = 0;
       const hiz = Math.hypot(pak.vx, pak.vz); for (let i = iz.length - 1; i > 0; i--) { iz[i].position.x = iz[i - 1].position.x; iz[i].position.z = iz[i - 1].position.z; iz[i].visible = hiz > 6 && durum === "oyun"; } iz[0].position.x = pak.x; iz[0].position.z = pak.z; iz[0].visible = iz[1].visible; dunya(dt);
     },
-    bas(p) { const q = m.isin(p, "y", 0.2), t = iki && q.z < 0 ? B : A; if (t.id !== null) return; t.id = p.id; t.of = { x: 0, z: iki ? 0 : -0.55 }; t.hx = q.x; t.hz = q.z + t.of.z; },
+    bas(p) { const q = m.isin(p, "y", 0.2), t = iki && m.kim(p, q.z < 0) ? B : A; if (t.id !== null) return; t.id = p.id; t.of = { x: 0, z: iki ? 0 : -0.55 }; t.hx = q.x; t.hz = q.z + t.of.z; },
     surukle(p) { for (const t of [A, B]) if (t.id === p.id) { const q = m.isin(p, "y", 0.2); t.hx = q.x; t.hz = q.z + t.of.z; } },
     birak(p) { for (const t of [A, B]) if (t.id === p.id) t.id = null; }
   };

@@ -16,11 +16,11 @@ export const EGRI = {
 /* Uzaktaki yol yalnızca çizimde bükülür; oyun hesabı düz kalır */
 export const bukum = { egim: { value: new T.Vector2() }, uzak: { value: 14 } };
 
-const _v = new T.Vector3(), _o = new T.Object3D(), _c = new T.Color();
+const _v = new T.Vector3(), _w = new T.Vector3(), _o = new T.Object3D(), _c = new T.Color();
 
 export class Motor {
   constructor(kap) {
-    this.kap = kap; this.test = /[?&]test/.test(location.search) || !!window.__HOPPA_TEST;
+    this.kap = kap; this.test = /[?&]test(&|$)/.test(location.search) || !!window.__HOPPA_TEST;
     const r = this.r = new T.WebGLRenderer({ antialias: true, alpha: !!window.__ALFA, powerPreference: "high-performance", preserveDrawingBuffer: this.test });
     this.oran = Math.min(2, window.devicePixelRatio || 1);
     r.setPixelRatio(this.oran);
@@ -71,9 +71,9 @@ export class Motor {
     c.fov = Math.min(100, Math.atan(y) * 360 / Math.PI); c.updateProjectionMatrix(); this._kamYer();
   }
   _kamYer() {
-    const c = this.cam; c.position.copy(this.kamPos);
+    const c = this.cam, k = this.cevir ? -1 : 1; c.position.set(this.kamPos.x * k, this.kamPos.y, this.kamPos.z * k);
     if (this.sarsinti > 0.001) { const s = this.sarsinti; c.position.x += rast(-s, s); c.position.y += rast(-s, s); }
-    c.lookAt(this.kamBak); c.updateMatrixWorld();
+    c.lookAt(this.kamBak.x * k, this.kamBak.y, this.kamBak.z * k); c.updateMatrixWorld();
   }
   gok(ust, alt, sis) {
     const c = document.createElement("canvas"); c.width = 4; c.height = 256; const x = c.getContext("2d"), q = x.createLinearGradient(0, 0, 0, 256);
@@ -152,7 +152,7 @@ export class Motor {
   dur() { this.acik = false; cancelAnimationFrame(this._raf); }
   _kare(t) {
     if (!this.acik) return; this._raf = requestAnimationFrame(this._kare);
-    const dt = Math.min(0.05, Math.max(0, (t - this._son) / 1000)); this._son = t; this._hiz(dt); this.adim(dt); this.ciz();
+    const dt = Math.min(0.05, Math.max(0, (t - this._son) / 1000)); this._son = t; this._hiz(dt); if (this.surucu) this.surucu(dt); else this.adim(dt); this.ciz();
   }
   /* Yavaş telefonda önce çözünürlük, sonra gölge düşer */
   _hiz(dt) {
@@ -176,7 +176,7 @@ export class Motor {
   _girdi() {
     const P = new Map(), k = this.kap;
     const yap = (e) => { const r = k.getBoundingClientRect(), px = e.clientX - r.left, py = e.clientY - r.top; return { px, py, x: px / r.width * 2 - 1, y: 1 - py / r.height * 2, id: e.pointerId }; };
-    const ver = (ad, ...a) => { if (this.oynuyor && this.oyun && this.oyun[ad]) this.oyun[ad](...a); };
+    const ver = (ad, ...a) => { if (this.girdiYolu) return this.girdiYolu(ad, a); if (this.oynuyor && this.oyun && this.oyun[ad]) this.oyun[ad](...a); };
     k.addEventListener("pointerdown", (e) => {
       if (e.target !== this.r.domElement) return; e.preventDefault();
       const p = yap(e); p.t = performance.now(); p.yol = [[p.px, p.py, p.t]]; P.set(e.pointerId, p); ver("bas", p);
@@ -196,9 +196,12 @@ export class Motor {
     window.addEventListener("keyup", (e) => { this.tuslar.delete(Y[e.code]); ver("tusBirak", e.code); });
     window.addEventListener("blur", () => this.tuslar.clear());
   }
+  yon(p) { return _v.set(p.x, p.y, 0.5).unproject(this.cam).sub(this.cam.position).normalize(); }
+  /* İki kişilikte dokunan kim: ayrı telefonda belli, aynı telefonda ekranın yarısından */
+  kim(p, yer) { return p.o === undefined ? (yer ? 1 : 0) : p.o; }
   /* Ekran noktasını düzleme indir: eksen "y" → yatay zemin, "z" → dik duvar */
   isin(p, eksen, deger) {
-    const o = this.cam.position, d = _v.set(p.x, p.y, 0.5).unproject(this.cam).sub(o).normalize(), t = (deger - o[eksen]) / d[eksen];
+    const o = p.r ? _w.fromArray(p.r) : this.cam.position, d = p.r ? _v.fromArray(p.r, 3) : this.yon(p), t = (deger - o[eksen]) / d[eksen];
     return new T.Vector3(o.x + d.x * t, o.y + d.y * t, o.z + d.z * t);
   }
 }

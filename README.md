@@ -30,3 +30,11 @@ Sonra tarayıcıda http://localhost:8080. Yayınlamak için klasör herhangi bir
     node araclar/dokun.cjs    # gerçek dokunma ve ekran akışı
 
 Rekorlar, yıldızlar ve ayarlar yalnızca oynanan cihazın tarayıcısında saklanır.
+
+## Ayrı telefondan iki kişi
+
+- `sunucu/`: oda sunucusu (`cd sunucu && npm i && npm start`). Yalnız dokunuşları iki telefon arasında taşır, hiçbir şey saklamaz.
+- `js/oda.js`: oda bağlantısı ve eşzamanlı maç. İki telefon aynı tohumla aynı maçı hesaplar, araya yalnız dokunuşlar gider.
+- `js/esit.js`: her tarayıcıda aynı sonucu veren matematik.
+- Seçenek canlı sitede `js/oda.js` içindeki `YAYINDA` true olunca görünür.
+- `vendor/three.module.min.js` içinde tek değişiklik var: kimlik üretimi oyunun tohumlu zarını tüketmesin diye ayrı bir `Math.random` kopyası kullanır.

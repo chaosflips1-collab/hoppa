@@ -1,4 +1,4 @@
-/* Şeker Patlat: 7×8 eşleştirme, 4'lü çizgili, 5'li gökkuşağı */
+/* Şeker Sırası: 7×8 eşleştirme, 4'lü çizgili, 5'li gökkuşağı */
 import { T, EGRI, kis, rast, sec, yak } from "../motor.js";
 import { M, R, ag, kutu, kure, silindir, grup, tekle, dokuYap, yildizGeo, kalpGeo, hayvan } from "../kit.js";
 import { ses, E, titre, tirman, hisirti } from "../ses.js";

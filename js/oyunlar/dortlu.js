@@ -21,7 +21,7 @@ export default function (m, ui, secim) {
   const pul = (o) => { const g = grup(ag(pulG, pM[o])); for (const z of [0.12]) { g.add(ag(hG, iM[o], 0, 0, z, false), ag(sG[o], iM[o], 0, 0, z, false)); } return g; };
   const ben = hayvan(secim.karakter || "kedi"); ben.g.position.set(-2, -2.6, 2.6); ben.g.rotation.y = 0.45; s.add(ben.g); let ra = null, no = 0, G = Array(42).fill(0), P = [], sira = 1, dur = "hazir", hv = null, hs = 3, hx = 0, skor = 0, S = [0, 0, 0], bitti = false, bekT = 0, basla1 = 1, sevin = 0, hamle = 0, gosterP = [], basili = false; const isa = grup(); s.add(isa);
   const ad = () => HAYVAN[RAK2[no % RAK2.length]].ad, RAK2 = RAK.filter((q) => q !== ben.tur);
-  function rakip() { if (ra) s.remove(ra.g); ra = hayvan(iki ? (ben.tur === "penguen" ? "tavsan" : "penguen") : RAK2[no % RAK2.length]); ra.g.position.set(2, -2.6, 2.6); ra.g.rotation.y = -0.45; s.add(ra.g); m.gecis(0.4, (k) => ra.g.scale.setScalar(k + 0.001), EGRI.geri); }
+  function rakip() { if (ra) s.remove(ra.g); ra = hayvan(iki ? secim.karakter2 || (ben.tur === "penguen" ? "tavsan" : "penguen") : RAK2[no % RAK2.length]); ra.g.position.set(2, -2.6, 2.6); ra.g.rotation.y = -0.45; s.add(ra.g); m.gecis(0.4, (k) => ra.g.scale.setScalar(k + 0.001), EGRI.geri); }
   const tabela = () => iki ? ui.karsi("Sarı", S[1], "Kırmızı", S[2]) : ui.bilgi(`${no + 1}. rakip: ${ad()}`);
   function temizle(f) { const l = P; P = []; G = Array(42).fill(0); isa.clear(); l.forEach((q) => { const y = q.g.position.y; m.gecis(0.5, (k) => (q.g.position.y = y - k * k * 12 - 0), EGRI.duz, () => s.remove(q.g)); }); if (l.length) hisirti(0.5, 0.3, 700); m.sonra(l.length ? 0.6 : 0.01, f); }
   function yeniEl() { hamle = 0; sira = basla1; dur = "hazir"; tabela(); elYap(); if (!iki && sira === 2) bekT = 0.7; else if (iki) ui.mesaj(sira === 1 ? "Sarı başlar" : "Kırmızı başlar"); }
@@ -47,7 +47,7 @@ export default function (m, ui, secim) {
   }
   rakip(); const vit = [[0, 3, 1], [0, 2, 2], [1, 3, 2], [0, 4, 1], [1, 4, 1], [2, 3, 2], [1, 2, 1], [0, 5, 2], [2, 4, 1], [0, 1, 1], [3, 4, 2], [1, 5, 2]].map(([r, c, o]) => { const g = pul(o); g.position.set(c - 3, r + 0.5, 0); s.add(g); return g; }); let ilk = true;
   const kol = (p) => kis(Math.round(m.isin(p, "z", 0).x + 3), 0, 6), izin = () => dur === "hazir" && !bitti && (iki || sira === 1);
-  return { d: () => ({ bitti, skor, dur, sira, G, no, S }), at, oto(d = 4) { if (izin()) at(sec2(G, d, 0, sira)); }, bosta: dunya,
+  return { d: () => ({ bitti, skor, dur, sira, G, no, S }), at, sirasi: () => sira - 1, oto(d = 4) { if (izin()) at(sec2(G, d, 0, sira)); }, bosta: dunya,
     adim(dt) { if (ilk) { ilk = false; vit.forEach((g) => s.remove(g)); yeniEl(); } dunya(dt); if (bekT > 0 && dur === "hazir" && !bitti) { bekT -= dt; if (bekT <= 0) { const d = Math.min(6, 1 + Math.floor((no + 1) / 1.3)), c = sec2(G, d, Math.max(0, 9 - no * 2.5), 2); hs = c; m.sonra(0.3, () => at(c)); } } },
     bas(p) { if (izin()) { basili = true; hs = kol(p); } }, surukle(p) { if (basili && izin()) hs = kol(p); }, birak(p, q) { if (!basili) return; basili = false; if (izin() && !q.iptal) { hs = kol(p); at(hs); } }, kaydir(y, b) { if (b || !izin()) return; if (y === "sol") hs = Math.max(0, hs - 1); if (y === "sag") hs = Math.min(6, hs + 1); if (y === "asagi") at(hs); }, tus(k) { if (k === "Space" && izin()) at(hs); } };
 }

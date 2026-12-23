@@ -1,4 +1,5 @@
 /* Ses: efektler ve oyun başına üretilen hafif müzik (dosya yok, hepsi WebAudio) */
+const zar = Math.random; // çevrim içi maçta tohumlu zarı tüketmesin
 let ac = null, efektG, muzikG, zaman = 0, adimNo = 0, calan = null, zamanlayici = 0;
 export const ayar = { efekt: true, muzik: true, titresim: true };
 
@@ -22,11 +23,11 @@ function calNota(hedef, f, t, sure, tip, guc, kay) {
 }
 let gurultuB = null;
 function gurultu(hedef, t, sure, guc, f, q) {
-  if (!gurultuB) { gurultuB = ac.createBuffer(1, ac.sampleRate, ac.sampleRate); const d = gurultuB.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; }
+  if (!gurultuB) { gurultuB = ac.createBuffer(1, ac.sampleRate, ac.sampleRate); const d = gurultuB.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = zar() * 2 - 1; }
   const s = ac.createBufferSource(), b = ac.createBiquadFilter(), g = ac.createGain();
   s.buffer = gurultuB; b.type = "bandpass"; b.frequency.value = f; b.Q.value = q || 0.8;
   g.gain.setValueAtTime(guc, t); g.gain.exponentialRampToValueAtTime(0.0001, t + sure);
-  s.connect(b); b.connect(g); g.connect(hedef); s.start(t, Math.random() * 0.5, sure + 0.02);
+  s.connect(b); b.connect(g); g.connect(hedef); s.start(t, zar() * 0.5, sure + 0.02);
 }
 export function ses(f, sure = 0.15, tip = "triangle", guc = 0.16, kay = 0) {
   if (!ayar.efekt || !hazir()) return; calNota(efektG, f, ac.currentTime, sure, tip, guc, kay);

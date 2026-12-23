@@ -1,0 +1,1 @@
+{ "name": "hoppa-oda", "private": true, "type": "commonjs", "main": "oda.cjs", "scripts": { "start": "node oda.cjs" }, "engines": { "node": ">=20" }, "dependencies": { "ws": "^8.18.0" } }

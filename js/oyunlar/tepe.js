@@ -1,4 +1,4 @@
-/* Tepe Tırmanışı: sağa bas gaz, sola bas fren; takla atma, benzin bitmesin */
+/* Tepe Tepe: sağa bas gaz, sola bas fren; takla atma, benzin bitmesin */
 import { T, EGRI, ara, kis, rast, yak } from "../motor.js";
 import { M, MB, R, ag, kutu, kure, silindir, grup, agac, altinGeo, bulut, tekle } from "../kit.js";
 import { kahraman, levha } from "../ortak.js";
