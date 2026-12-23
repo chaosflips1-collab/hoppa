@@ -32,6 +32,7 @@ export function tekle(g, pur = 0.6) {
     for (const a of Object.keys(q.attributes)) if (a !== "position" && a !== "normal") q.deleteAttribute(a);
     q.applyMatrix4(m.matrixWorld.clone().premultiply(ters)); const n = q.attributes.position.count, c = new Float32Array(n * 3), k = (Array.isArray(m.material) ? m.material[0] : m.material).color;
     const f = m.userData.boya; if (f) { const z = m.geometry.index ? m.geometry.toNonIndexed().attributes.position : m.geometry.attributes.position, r = new T.Color(); for (let i = 0; i < n; i++) { r.set(f(z.getX(i), z.getY(i), z.getZ(i))); c[i * 3] = r.r; c[i * 3 + 1] = r.g; c[i * 3 + 2] = r.b; } }
+    else if (m.material.vertexColors && m.geometry.attributes.color) { const z = (m.geometry.index ? m.geometry.toNonIndexed() : m.geometry).attributes.color; for (let i = 0; i < n; i++) { c[i * 3] = z.getX(i) * k.r; c[i * 3 + 1] = z.getY(i) * k.g; c[i * 3 + 2] = z.getZ(i) * k.b; } }
     else for (let i = 0; i < n; i++) { c[i * 3] = k.r; c[i * 3 + 1] = k.g; c[i * 3 + 2] = k.b; }
     q.setAttribute("color", new T.BufferAttribute(c, 3)); l.push(q);
   });
