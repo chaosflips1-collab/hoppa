@@ -6,7 +6,7 @@ import { ses, E, titre, tirman, hisirti } from "../ses.js";
 
 const RENK = [0, 0xfff0d2, 0xffd9a0, 0xffb066, 0xff8a4d, 0xff6457, 0xff3f6c, 0xe04fc0, 0x9a5cf0, 0x5a7cf5, 0x2fa8e8, 0x22c3a6, 0x3fbf4e, 0xffc928], YON = { sol: [0, -1], sag: [0, 1], yukari: [-1, 0], asagi: [1, 0] };
 export default function (m, ui, secim) {
-  const s = m.sahne; m.gok("#ffb3a0", "#ffe9c9"); m.gunesYon.set(-5, 12, 5); m.golge(8); m.kamera([0, 13, 8.4], [0, 0, 0.5], 42, 3.15); zemin(s, 0xffc9a3, -0.6);
+  const s = m.sahne; m.gok("#ffb3a0", "#ffe9c9"); m.gunesYon.set(-5, 12, 5); m.golge(8); m.kamera([0, 13, 8.4], [0, 0, 0.5], 42, 3.15); zemin(s, 0xffc9a3, -0.6, 90, "nokta");
   const t0 = grup(ag(kutu(5.9, 0.6, 5.9, 0.28), 0x8c5a86, 0, -0.32)); for (let i = 0; i < 16; i++) t0.add(ag(kutu(1.26, 0.1, 1.26, 0.05, 1), 0xb583ad, (i % 4 - 1.5) * 1.38, 0, (Math.floor(i / 4) - 1.5) * 1.38)); s.add(tekle(t0, 0.7));
   const h = kahraman(s, secim, "tilki", 0, -0.6, 4.6, 0.95); h.g.rotation.x = -0.65; susle(s, [[-2.4, -0.6, 4.8, 4, 1.5], [2.4, -0.6, 4.7, 5, 1.5], [-3.2, -0.6, -4.6, 3, 1], [3.1, -0.6, -4.7, 3, 1.1], [0, -0.6, -4.9, 4, 1.4]]);
   const geo = kutu(1.24, 0.9, 1.24, 0.22), pg = new T.PlaneGeometry(1.05, 1.05), mt = RENK.map((c, i) => M(c, { roughness: 0.3, emissive: i > 10 ? c : 0, emissiveIntensity: i > 10 ? 0.25 : 0 }));

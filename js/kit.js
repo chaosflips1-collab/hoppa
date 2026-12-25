@@ -8,7 +8,12 @@ function buk(sh) {
   sh.vertexShader = "uniform vec2 uEgim; uniform float uUzak;\n" + sh.vertexShader.replace("#include <project_vertex>",
     "#include <project_vertex>\n float bd = max(0.0, -mvPosition.z - uUzak); mvPosition.x += bd * bd * uEgim.x; mvPosition.y -= bd * bd * uEgim.y; gl_Position = projectionMatrix * mvPosition;");
 }
-export function M(renk, ek) { const m = new T.MeshStandardMaterial({ color: renk, roughness: 0.45, ...ek }); m.onBeforeCompile = buk; return m; }
+/* Kenar ışığı: yuvarlak şeylerin çevresi hafif parlar, zeminden ayrılır */
+function isik(sh) {
+  buk(sh); sh.fragmentShader = sh.fragmentShader.replace("#include <opaque_fragment>",
+    "float kn = 1.0 - clamp(dot(normalize(normal), normalize(vViewPosition)), 0.0, 1.0); outgoingLight += (diffuseColor.rgb * 0.55 + 0.05) * kn * kn * kn * (0.45 + 0.55 * normalize(normal).y);\n#include <opaque_fragment>");
+}
+export function M(renk, ek) { const m = new T.MeshStandardMaterial({ color: renk, roughness: 0.45, ...ek }); m.onBeforeCompile = isik; return m; }
 export function MB(ek) { const m = new T.MeshBasicMaterial(ek); m.onBeforeCompile = buk; return m; }
 /* Aynı renk tekrar tekrar isteniyorsa tek malzeme kullan */
 let onbellek = new Map();

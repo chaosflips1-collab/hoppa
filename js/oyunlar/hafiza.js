@@ -1,8 +1,8 @@
 /* Eş Bul: kartları çevir, eşleri aklında tut. Tek kişi süreye karşı ya da iki kişi sırayla. */
 import { T, EGRI, ara, kis, rast, yak } from "../motor.js";
-import { M, R, ag, kutu, kure, silindir, torna, grup, hayvan, araba, agac, cicek, yildizGeo, kalpGeo, tekle, dokuYap } from "../kit.js";
+import { M, R, ag, kutu, kure, silindir, torna, grup, hayvan, araba, agac, cicek, yildizGeo, kalpGeo, tekle } from "../kit.js";
 import { meyve } from "../meyve.js";
-import { karistir } from "../ortak.js";
+import { karistir, zemin } from "../ortak.js";
 import { takim, oturan } from "../cok.js";
 import { ses, E, titre, tirman, hisirti } from "../ses.js";
 
@@ -13,7 +13,7 @@ const esya = [...[1, 2, 4, 5, 8, 10, 6, 3].map((k) => () => { const g = meyve(k)
   () => { const g = grup(ag(torna([[0, 0], [0.2, 0], [0.3, 0.12], [0.34, 0.42], [0.29, 0.42], [0.25, 0.34], [0, 0.34]]), 0x37a8f0), ag(new T.TorusGeometry(0.12, 0.04, 8, 18), 0x37a8f0, 0.36, 0.22), ag(silindir(0.27, 0.27, 0.02, 20), 0x6b3a24, 0, 0.36)); return grup(tekle(g, 0.25)); }, () => { const g = grup(ag(new T.TorusGeometry(0.26, 0.14, 14, 30), 0xe0a35c, 0, 0.16), (() => { const k = ag(new T.TorusGeometry(0.26, 0.125, 14, 30), 0xff86b3, 0, 0.21); return k; })()); g.children.forEach((q) => (q.rotation.x = Math.PI / 2)); for (let i = 0; i < 12; i++) { const a = i * 2.4, q = ag(kure(0.032, 6), [0xffffff, 0xffe14d, 0x7be0ff][i % 3], Math.cos(a) * (0.2 + (i % 3) * 0.06), 0.335, Math.sin(a) * (0.2 + (i % 3) * 0.06)); g.add(q); } return grup(tekle(g, 0.35)); }];
 export default function (m, ui, secim) {
   const iki = secim.mod === "iki", s = m.sahne, k4 = iki ? takim(m, ui, secim) : null; m.gok("#7a6cf0", "#ffc9de"); m.gunesYon.set(-5, 13, 5); m.golge(9); m.kamera([0, 15.5, 8.6], [0, 0, 0.85], 42, 3.2);
-  const masa = ag(new T.PlaneGeometry(60, 60), M(0xffffff, { roughness: 0.9, map: dokuYap(256, 256, (x) => { x.fillStyle = "#7f6ee0"; x.fillRect(0, 0, 256, 256); x.fillStyle = "#8a7ae8"; for (const [a, b] of [[64, 64], [192, 192]]) { x.beginPath(); x.arc(a, b, 26, 0, 7); x.fill(); } }, 22, 22) }), 0, -0.2, 0); masa.rotation.x = -Math.PI / 2; s.add(masa);
+  zemin(s, 0x8474e4, -0.2, 90, "kilim");
   const A = hayvan(secim.karakter || "tavsan"), otr = iki ? oturan(s, k4, k4.tur.map((_, i) => [(i - (k4.n - 1) / 2) * (k4.n > 2 ? 1.36 : 3.6), -0.16, 5.9]), k4.n > 2 ? 0.66 : 0.95) : null; A.g.position.set(0, -0.2, 5.9); A.g.scale.setScalar(0.92); A.g.rotation.x = -0.35; if (!iki) s.add(A.g);
   let hz = 0; const ark = [0, 0xff7ab2, 0xffb52e, 0x37c2a8, 0x4aa3ff], kG = kutu(1.22, 0.16, 1.22, 0.075), yG = yildizGeo(0.27, 0.55, 0.05); const arkaGeo = (c) => { const g = grup(ag(kG, 0xfff8ec), ag(kutu(1.12, 0.05, 1.12, 0.024), c, 0, 0.075, 0)), y = ag(yG, 0xffffff, 0, 0.11, 0); y.rotation.x = -Math.PI / 2; g.add(y); for (const a of [-1, 1]) for (const b of [-1, 1]) g.add(ag(kure(0.055, 8), 0xffffff, a * 0.4, 0.1, b * 0.4)); return tekle(g, 0.4); };
   let K = [], ac = [], skor = 0, seri = 0, bol = 0, sure = 70, bitti = false, kilit = true, sira = 1, S = [0, 0, 0, 0, 0], bul = 0, sonS = 0, sevT = 0, top = 0, uz = 0, kzn = 0;

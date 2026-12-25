@@ -1,7 +1,8 @@
 /* Kelime Çarkı: harfleri parmağınla birleştir, gizli kelimeleri bul */
 import { T, EGRI, ara, kis, rast, sec, yak } from "../motor.js";
 import { M, MB, R, ag, kutu, silindir, grup, tekle } from "../kit.js";
-import { kahraman, etiket, karistir } from "../ortak.js";
+import { kahraman, etiket, karistir, duvar } from "../ortak.js";
+import { masa } from "../sus.js";
 import { ses, E, titre, tirman } from "../ses.js";
 
 const TEMEL = "KALEM MASAL KİTAP DENİZ BALIK ARABA YILDIZ KİRAZ PORTAKAL KELEBEK ÇİLEK KARPUZ BULUT TAVŞAN SİNEMA PATATES DOLAP LİMAN ORMAN BAHAR SEVGİ KARANLIK YAPRAK MERDİVEN BALKON TELEFON PAZAR SABAH KAYIK RESİM ŞEMSİYE AYAKKABI KANAT MAKARNA SALATA ELMAS TARAK KAPLAN MARTI ISLAK".split(" ");
@@ -12,7 +13,7 @@ const NADIR = new Set("NİM ZİN NAM SİM OPAL ARZ LAKIN NEM ASİ SEL HAS TAV AN
 const say = (k) => { const o = {}; for (const c of k) o[c] = (o[c] || 0) + 1; return o; }, icer = (b, k) => { const o = say(b); for (const c of k) if (!o[c]--) return false; return true; };
 const SEV = TEMEL.map((t) => { const l = [...SOZ].filter((k) => k.length >= 3 && icer(t, k)); return { t, l }; }).filter((q) => q.l.filter((k) => !NADIR.has(k)).length >= 4 && q.t.length <= 8);
 export default function (m, ui, secim) {
-  const s = m.sahne; m.gok("#ff9f7a", "#ffe2b8"); m.gunesYon.set(-4, 9, 12); m.golge(9); m.kamera([0, 0, 18], [0, 0, 0], 40, 3.75); const ark = ag(new T.PlaneGeometry(50, 34), M(0xffc79a, { roughness: 1 }), 0, 0, -1.2); ark.castShadow = false; s.add(ark); for (let i = 0; i < 24; i++) { const q = ag(new T.CircleGeometry(rast(0.3, 1.1), 28), M(0xffbb88, { roughness: 1 }), rast(-6, 6), rast(-9, 9), -1.18, false); s.add(q); }
+  const s = m.sahne; m.gok("#ff9f7a", "#ffe2b8"); m.gunesYon.set(-4, 9, 12); m.golge(9); m.kamera([0, 0, 18], [0, 0, 0], 40, 3.75); duvar(s, 0xffc08c, -1.2, "ahsap"); masa(m, -1.2, [["kahve", -0.76, -0.84, 0.85], ["kurabiye", 0.76, -0.84, 0.85], ["kalem", 0.78, 0.02, 0.7, 0.3]], true);
   const CY = -3.15, RC = 1.95, tab = ag(silindir(2.75, 2.75, 0.5, 60), 0xfff4e4, 0, CY, -0.6); tab.rotation.x = Math.PI / 2; const hal = ag(new T.TorusGeometry(2.75, 0.12, 12, 60), 0xff7f5a, 0, CY, -0.35); s.add(tab, hal); const h = kahraman(s, secim, "tavsan", 0, CY - 0.62, -0.1, 0.62);
   const pG = kutu(0.72, 0.72, 0.3, 0.14), dG = silindir(0.6, 0.6, 0.3, 32), bosM = M(0xffffff, { transparent: true, opacity: 0.8 }), yz = new T.PlaneGeometry(0.62, 0.62), yb = new T.PlaneGeometry(0.95, 0.95), D0 = M(0xffffff, { roughness: 0.35 }), D1 = M(0xff6a4a, { roughness: 0.3 }), VM = M(0x3fb89a, { roughness: 0.3 }), cM = MB({ color: 0xff6a4a });
   let S = null, Hd = [], Y = [], H = [], sira = karistir(SEV.map((_, i) => i).filter((i) => SEV[i].t.length <= 5)), sonra = karistir(SEV.map((_, i) => i).filter((i) => SEV[i].t.length > 5)), bol = 0, sure = 90, skor = 0, bitti = false, S2 = [], cek = null, uc = null, gecis = false, ek = new Set(), bon = 0, sonS = 0, sevT = 0, ilk = true, seri = 0, toplam = 0; const cz = Array.from({ length: 8 }, () => { const q = ag(kutu(1, 0.2, 0.1, 0.05), cM, 0, 0, -0.2, false); q.visible = false; s.add(q); return q; }), on = grup(); s.add(on);

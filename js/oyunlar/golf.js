@@ -1,6 +1,7 @@
 /* Mini Golf: çek, nişan al, bırak. Dokuz delik. */
 import { T, EGRI, kis, rast, yak } from "../motor.js";
 import { M, MB, R, ag, kutu, kure, silindir, grup, hayvan, agac, cicek, cali, dokuYap, tekle } from "../kit.js";
+import { desenli } from "../ortak.js";
 import { ses, E, titre, tirman, hisirti } from "../ses.js";
 
 /* Alan x -3.5..3.5, z -8..6. top, delik, par; k: duvar [x,z,en,boy]; m: mantar; kum, su: [x,z,en,boy]; don: dönen kol [x,z,boy,hız]; git: kayan duvar [x,z,en,boy,genlik,hız] */
@@ -18,7 +19,7 @@ const BOL = [
 const TR = 0.23, DR = 0.4, ENX = 3.5, Z0 = -8, Z1 = 6;
 export default function (m, ui, secim) {
   const s = m.sahne; m.gok("#78cdf6", "#dff3c8"); m.gunesYon.set(-6, 12, 4); m.golge(10); m.kamera([0, 17.5, 11.5], [0, 0, -0.7], 44, 4.35);
-  const cim = ag(new T.PlaneGeometry(70, 70), M(0x5a9f45, { roughness: 0.95 }), 0, -0.36, 0); cim.rotation.x = -Math.PI / 2; s.add(cim);
+  const cim = ag(new T.PlaneGeometry(70, 70), desenli("cim", 0x64aa4e, 70, 70), 0, -0.36, 0); cim.rotation.x = -Math.PI / 2; s.add(cim);
   const pis = ag(kutu(ENX * 2 + 0.2, 0.3, Z1 - Z0 + 0.2, 0.05), [0, 0, 1, 0, 0, 0].map((q) => q ? M(0xffffff, { roughness: 0.95, map: dokuYap(128, 256, (x) => { for (let i = 0; i < 4; i++) for (let j = 0; j < 8; j++) { x.fillStyle = (i + j) % 2 ? "#7fc65c" : "#74bb52"; x.fillRect(i * 32, j * 32, 32, 32); } }) }) : R(0x74bb52, 0.9)), 0, -0.15, -1); s.add(pis);
   const cit = grup(); for (const x of [-1, 1]) cit.add(ag(kutu(0.42, 0.62, 14.8, 0.15), 0xe0673f, x * (ENX + 0.2), 0.05, -1), ag(kutu(0.44, 0.1, 14.8, 0.04), 0xfff1dc, x * (ENX + 0.2), 0.36, -1)); for (const z of [Z0 - 0.2, Z1 + 0.2]) cit.add(ag(kutu(ENX * 2 + 0.8, 0.62, 0.42, 0.15), 0xe0673f, 0, 0.05, z), ag(kutu(ENX * 2 + 0.8, 0.1, 0.44, 0.04), 0xfff1dc, 0, 0.36, z)); s.add(tekle(cit, 0.5));
   for (const [x, z, k] of [[-5.2, -8.4, 0], [5.1, -7, 1], [-5.1, -3, 3], [5, -2, 0], [-5, 2, 0], [5, 3, 3], [-4.7, 5.6, 2], [4.7, 6.6, 2], [-2.8, -9.4, 3], [3, -9.6, 0], [0, 7.6, 2], [-2.6, 7.6, 3]]) { const o = k < 2 ? agac(k, 1) : k === 2 ? cicek(x > 0 ? 0xffffff : 0xff6b8b) : cali(); o.position.set(x, -0.36, z); if (k > 1) o.scale.setScalar(1.4); s.add(o); }

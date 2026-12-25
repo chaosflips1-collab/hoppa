@@ -1,15 +1,15 @@
 /* Karşıya Geç: yolu, rayı ve nehri aş */
 import { T, EGRI, ara, kis, rast, sec, yak } from "../motor.js";
 import { M, R, ag, kutu, kure, silindir, grup, araba, agac, cali, cicek, altinGeo, tekle } from "../kit.js";
-import { kahraman } from "../ortak.js";
+import { kahraman, desenli, asfalt } from "../ortak.js";
 import { ses, E, titre, tirman, hisirti } from "../ses.js";
 
 const RENK = [0xff4d5e, 0x37a8f0, 0x4cc35a, 0xffa62e, 0x9a62e8, 0xffffff], SX = 4;
 export default function (m, ui, secim) {
   const s = m.sahne; m.gok("#8fd8f5", "#c9ecb4"); m.gunesYon.set(-6, 12, 4); m.golge(11, 12, 13); m.kamera([1.6, 12.5, 9.5], [0.2, 0, -1.6], 42, 4.2);
-  const h = kahraman(s, secim, "tavuk", 0, 0, 0, 0.62, Math.PI), L = [], zG = new T.BoxGeometry(24, 0.4, 1), m1 = M(0x72b352, { roughness: 0.95 }), m2 = M(0x68a84b, { roughness: 0.95 }), yM = M(0x5a606e, { roughness: 0.9 }), sM = M(0x3fa9ea, { roughness: 0.12 }), cM = R(0xffffff, 0.8), aG = altinGeo(), aM = M(0xffc928, { roughness: 0.2, metalness: 0.4 }); const ag3 = [0, 1, 2].map((i) => agac(i % 2, 0.62)), kal = new Map();
+  const h = kahraman(s, secim, "tavuk", 0, 0, 0, 0.62, Math.PI), L = [], zG = new T.BoxGeometry(24, 0.4, 1), m1 = desenli("cim", 0x7dbb5c, 24, 1), m2 = desenli("cim", 0x70b052, 24, 1, 0.45), yM = asfalt(0x686f7e, 24, 1), sM = M(0x3fa9ea, { roughness: 0.12 }), cM = R(0xffffff, 0.8), aG = altinGeo(), aM = M(0xffc928, { roughness: 0.2, metalness: 0.4 }); const ag3 = [0, 1, 2].map((i) => agac(i % 2, 0.62)), kal = new Map();
   const kop = (o) => { const q = new T.Mesh(o.geometry, o.material); q.castShadow = q.receiveShadow = true; q.scale.copy(o.scale); return q; }, arb = (t, c) => { const k = t + c; if (!kal.has(k)) kal.set(k, araba(t, c)); const o = kal.get(k), q = kop(o); q.scale.setScalar(0.46); q.userData = o.userData; return q; }, kut = tekle(grup((() => { const k = ag(silindir(0.32, 0.32, 1, 14), 0x9a6638); k.rotation.z = Math.PI / 2; return k; })(), ag(kutu(1.02, 0.1, 0.4, 0.04), 0xb98250, 0, 0.28)), 0.8);
-  s.add(ag(new T.BoxGeometry(24, 0.4, 14), m1, 0, -0.2, 7.5));
+  s.add(ag(new T.BoxGeometry(24, 0.4, 14), desenli("cim", 0x7dbb5c, 24, 14), 0, -0.2, 7.5));
   let gx = 0, gz = 0, x = 0, z = 0, ys = 0, zt = null, kuy = null, skor = 0, en = 0, alt = 0, bitti = false, kam = 0, son = 0, olum = 0, yon = Math.PI, ilk = true, kalan = 0, tip = "cim";
   function ekle() {
     const n = L.length, r = { n, z: -n, o: [], eng: new Set(), g: grup() }; if (n < 3) { tip = "cim"; kalan = 3 - n; } else if (kalan <= 0) { tip = tip === "cim" ? (Math.random() < 0.68 ? "yol" : "su") : "cim"; kalan = tip === "cim" ? Math.ceil(rast(1.6)) : Math.ceil(rast(1 + Math.min(3, 1 + n / 45))); } kalan--; r.tip = tip; const zr = kis(n / 130);

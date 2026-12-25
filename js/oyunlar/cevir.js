@@ -2,6 +2,7 @@
 import { T, EGRI, ara, kis, rast, yak } from "../motor.js";
 import { M, MB, R, ag, kutu, kure, silindir, grup, tekle } from "../kit.js";
 import { zemin } from "../ortak.js";
+import { masa } from "../sus.js";
 import { takim, oturan } from "../cok.js";
 import { ses, E, titre, tirman, hisirti } from "../ses.js";
 
@@ -12,7 +13,7 @@ function puan(G, o) { let p = 0, f = 0, d = 0; for (let i = 0; i < 64; i++) if (
 function ara2(G, o, d, a, b, ben) { if (!d) return puan(G, ben); const l = ham(G, o); if (!l.length) { if (!ham(G, 3 - o).length) { let f = 0; for (const q of G) if (q) f += q === ben ? 1 : -1; return f * 1000; } return ara2(G, 3 - o, d - 1, a, b, ben); } let v = o === ben ? -1e9 : 1e9; for (const [i, c] of l) { const q = ara2(uy(G, i, c, o), 3 - o, d - 1, a, b, ben); if (o === ben) { v = Math.max(v, q); a = Math.max(a, v); } else { v = Math.min(v, q); b = Math.min(b, v); } if (a >= b) break; } return v; }
 const sec2 = (G, o, d, h) => { let e = -1e12, k = null; for (const [i, c] of ham(G, o)) { const q = ara2(uy(G, i, c, o), 3 - o, d - 1, -1e9, 1e9, o) + rast(-1, 1) * h; if (q > e) { e = q; k = i; } } return k; };
 export default function (m, ui, secim) {
-  const s = m.sahne, k = takim(m, ui, secim, { tekN: 2, can: 1, hedef: 1 }); m.gok("#7fd6c2", "#e9fff5"); m.gunesYon.set(-5, 13, 5); m.golge(9); m.kamera([0, 17.5, 6.6], [0, 0, 0.1], 42, 4.05); zemin(s, 0x58b89c, -0.45);
+  const s = m.sahne, k = takim(m, ui, secim, { tekN: 2, can: 1, hedef: 1 }); m.gok("#7fd6c2", "#e9fff5"); m.gunesYon.set(-5, 13, 5); m.golge(9); m.kamera([0, 17.5, 6.6], [0, 0, 0.1], 42, 4.05); zemin(s, 0x58b89c, -0.45, 90, "pote"); masa(m, -0.45, [["cay", -0.7, 0.58, 1.05], ["kurabiye", 0.68, -0.62, 1.05, 0.9], ["kalem", 0.05, -0.74, 0.95]]);
   const X = (i) => ((i & 7) - 3.5) * U, Z = (i) => ((i >> 3) - 3.5) * U; { const g = grup(ag(kutu(8 * U + 0.55, 0.36, 8 * U + 0.55, 0.18), 0xffffff, 0, -0.2, 0)); for (let i = 0; i < 64; i++) g.add(ag(kutu(U * 0.95, 0.08, U * 0.95, 0.035), ((i >> 3) + i) & 1 ? 0x2f9e7f : 0x38ad8b, X(i), 0.01, Z(i))); s.add(tekle(g, 0.65)); }
   const otr = oturan(s, k, [[-2.6, -0.35, 5], [2.6, -0.35, -4.9]], 0.72), pG = tekle(grup(ag(silindir(0.38, 0.38, 0.1, 34), k.renk(0), 0, 0.05), ag(silindir(0.38, 0.38, 0.1, 34), k.renk(1), 0, -0.05), ag(silindir(0.24, 0.24, 0.03, 28), 0x8fc4ff, 0, 0.095), ag(silindir(0.24, 0.24, 0.03, 28), 0xffa3ad, 0, -0.095)), 0.3), nk = Array.from({ length: 64 }, (_, i) => { const q = ag(silindir(0.13, 0.13, 0.03, 18), MB({ color: 0xffffff, transparent: true, opacity: 0.55 }), X(i), 0.07, Z(i), false); q.visible = false; s.add(q); return q; }), sonH = ag(new T.TorusGeometry(0.42, 0.035, 8, 34), MB({ color: 0xffffff }), 0, 0.07, 0, false); sonH.rotation.x = Math.PI / 2; sonH.visible = false; s.add(sonH);
   let G = Array(64).fill(0), P = {}, dur = "bosta", sira = 0, L = [], ilk = true, oto = false, sev = -1, bek = 0, bas1 = 0; const sayi = () => { let a = 0, b = 0; for (const q of G) { if (q === 1) a++; if (q === 2) b++; } return [a, b]; }, tab = () => k.tablo(sira, sayi());

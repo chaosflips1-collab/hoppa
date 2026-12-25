@@ -2,6 +2,7 @@
 import { T, EGRI, ara, kis, rast, yak } from "../motor.js";
 import { M, MB, R, ag, kutu, kure, silindir, grup, tekle, dokuYap, YAZI } from "../kit.js";
 import { zemin } from "../ortak.js";
+import { masa } from "../sus.js";
 import { takim, oturan } from "../cok.js";
 import { ses, E, titre, tirman, hisirti } from "../ses.js";
 
@@ -12,7 +13,7 @@ function oyna(G, o, i) { const g = G.slice(), iz = []; let n = g[i], q = i; g[i]
 function ara2(G, o, d, a, b, ben0) { if (!d) return G[HZ[ben0]] - G[HZ[1 - ben0]]; let v = o === ben0 ? -99 : 99; for (let j = 5; j >= 0; j--) { const i = o * 7 + j; if (!G[i]) continue; const r = oyna(G, o, i), q = r.son ? (r.g[HZ[ben0]] - r.g[HZ[1 - ben0]]) * 1.2 : ara2(r.g, r.yine ? o : 1 - o, d - 1, a, b, ben0); if (o === ben0) { v = Math.max(v, q); a = Math.max(a, v); } else { v = Math.min(v, q); b = Math.min(b, v); } if (a >= b) break; } return v; }
 const sec2 = (G, o, d, hata) => { let e = -1e9, k = -1; for (let j = 0; j < 6; j++) { const i = o * 7 + j; if (!G[i]) continue; const r = oyna(G, o, i), q = (r.son ? r.g[HZ[o]] - r.g[HZ[1 - o]] : ara2(r.g, r.yine ? o : 1 - o, d - 1, -99, 99, o)) + rast(-1, 1) * hata; if (q > e) { e = q; k = i; } } return k; };
 export default function (m, ui, secim) {
-  const s = m.sahne, k = takim(m, ui, secim, { tekN: 2, can: 1, hedef: 1 }); m.gok("#e8b27a", "#fff0d2"); m.gunesYon.set(-5, 13, 5); m.golge(9); m.kamera([0, 17.5, 6.4], [0, 0, 0.1], 42, 3.9); zemin(s, 0xd99a5b, -0.5);
+  const s = m.sahne, k = takim(m, ui, secim, { tekN: 2, can: 1, hedef: 1 }); m.gok("#e8b27a", "#fff0d2"); m.gunesYon.set(-5, 13, 5); m.golge(9); m.kamera([0, 17.5, 6.4], [0, 0, 0.1], 42, 3.9); zemin(s, 0xd99a5b, -0.5, 90, "kilim"); masa(m, -0.5, [["cay", 0.76, -0.62, 1.0], ["misket", -0.78, 0.52, 1.0], ["saksi", 0.8, 0.6, 1.0], ["lokum", -0.76, -0.76, 0.85]]);
   const AR = 1.32, PY = (i) => i === 6 ? [0, 4.95] : i === 13 ? [0, -4.95] : i < 6 ? [-1.12, (i - 2.5) * AR] : [1.12, (9.5 - i) * AR];
   { const g = grup(ag(kutu(4.7, 0.5, 11.7, 0.4), 0x9a5a2c, 0, -0.26, 0), ag(kutu(4.35, 0.06, 11.35, 0.3), 0xb9743c, 0, 0, 0)); for (let i = 0; i < 14; i++) { const [x, z] = PY(i), h = i === 6 || i === 13, o = i <= 6 ? 0 : 1, a = ag(silindir(h ? 1 : 0.62, h ? 1 : 0.62, 0.05, 36), k.renk(o), x, 0.03, z), b = ag(silindir(h ? 0.93 : 0.55, h ? 0.93 : 0.55, 0.05, 36), 0x6e3d1b, x, 0.045, z); if (h) { a.scale.set(1.85, 1, 0.72); b.scale.set(1.88, 1, 0.7); } g.add(a, b); } s.add(tekle(g, 0.6)); }
   const otr = oturan(s, k, [[-2.95, -0.4, 2.4], [2.95, -0.4, -4]], 0.6), TR = [0x4cc9f0, 0xffd166, 0xef476f, 0x80ed99, 0xf3f0ff, 0xb388ff], I = new T.InstancedMesh(kure(0.155, 14), M(0xffffff, { roughness: 0.18 }), 48), ob = new T.Object3D(), C = new T.Color(); I.castShadow = true; I.frustumCulled = false; for (let i = 0; i < 48; i++) I.setColorAt(i, C.set(TR[i % 6])); s.add(I);

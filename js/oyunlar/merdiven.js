@@ -2,13 +2,14 @@
 import { T, EGRI, ara, kis, rast, yak } from "../motor.js";
 import { M, MB, R, ag, kutu, kure, silindir, grup, hayvan, tekle, dokuYap, YAZI, yildizGeo } from "../kit.js";
 import { zemin } from "../ortak.js";
+import { masa } from "../sus.js";
 import { takim, zar } from "../cok.js";
 import { ses, E, titre, tirman, hisirti } from "../ses.js";
 
 const W = 7, H = 9, N = W * H, MER = [[4, 18], [12, 30], [22, 37], [33, 47], [41, 58]], YIL = [[16, 6], [27, 10], [39, 21], [48, 31], [56, 36], [61, 44]], YILD = [8, 25, 45, 52], RY = [0x9b5de5, 0xff7a3d, 0x2ec4b6, 0xf15bb5, 0x3a86ff, 0xe63946];
 const yer = (c) => { const r = Math.floor((c - 1) / W), q = (c - 1) % W; return [(r % 2 ? W - 1 - q : q) - (W - 1) / 2, (H - 1) / 2 - r - 0.55]; };
 export default function (m, ui, secim) {
-  const s = m.sahne, k = takim(m, ui, secim, { can: 1, hedef: 1 }), n = k.n; m.gok("#8fe0b0", "#f3ffd9"); m.gunesYon.set(-5, 13, 5); m.golge(9); m.kamera([0, 17.8, 6.4], [0, 0, 0.35], 42, 3.95); zemin(s, 0x6cc07c, -0.42);
+  const s = m.sahne, k = takim(m, ui, secim, { can: 1, hedef: 1 }), n = k.n; m.gok("#8fe0b0", "#f3ffd9"); m.gunesYon.set(-5, 13, 5); m.golge(9); m.kamera([0, 17.8, 6.4], [0, 0, 0.35], 42, 3.95); zemin(s, 0x6cc07c, -0.42, 90, "cim"); masa(m, -0.42, [["saksi", -0.78, 0.56, 1.0]]);
   const PAS = ["#ffe3a3", "#bfe8ff", "#ffd0dc", "#d6f5c4", "#e4d6ff"]; const doku = dokuYap(W * 128, H * 128, (x) => { for (let c = 1; c <= N; c++) { const r = Math.floor((c - 1) / W), q = (c - 1) % W, X = (r % 2 ? W - 1 - q : q) * 128, Y = (H - 1 - r) * 128; x.fillStyle = c === N ? "#ffc928" : PAS[(c * 3 + r) % 5]; x.fillRect(X, Y, 128, 128); x.strokeStyle = "#fff"; x.lineWidth = 6; x.strokeRect(X, Y, 128, 128); x.fillStyle = "#4a3560"; x.font = YAZI(36); x.textAlign = "left"; x.textBaseline = "top"; x.fillText(c, X + 12, Y + 10); } });
   const ta = ag(new T.PlaneGeometry(W, H), M(0xffffff, { map: doku, roughness: 0.7 }), 0, 0.01, -0.55); ta.rotation.x = -Math.PI / 2; s.add(ag(kutu(W + 0.5, 0.34, H + 0.5, 0.16), 0xffffff, 0, -0.18, -0.55), ta); for (const c of YILD) { const [x, z] = yer(c), y = ag(yildizGeo(0.27, 0.55, 0.06), 0xffb81f, x + 0.12, 0.05, z + 0.12); y.rotation.x = -Math.PI / 2; s.add(y); } { const [x, z] = yer(N), t = grup(ag(silindir(0.05, 0.05, 1.1, 8), 0xffffff, 0, 0.55), ag(kutu(0.5, 0.34, 0.05, 0.02), 0xff3d5e, 0.27, 0.92)); t.position.set(x - 0.3, 0, z - 0.25); s.add(t); }
   const mg = grup(); for (const [a, b] of MER) { const [x0, z0] = yer(a), [x1, z1] = yer(b), u = Math.hypot(x1 - x0, z1 - z0), g = grup(); for (const q of [-1, 1]) g.add(ag(kutu(0.09, 0.09, u + 0.3, 0.03), 0xb06a2c, q * 0.2, 0, 0)); for (let i = 0.2; i < u; i += 0.32) g.add(ag(kutu(0.42, 0.07, 0.09, 0.02), 0xe0a050, 0, 0.02, i - u / 2)); g.position.set((x0 + x1) / 2, 0.16, (z0 + z1) / 2); g.rotation.y = Math.atan2(x1 - x0, z1 - z0); mg.add(g); } s.add(tekle(mg, 0.6));

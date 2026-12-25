@@ -2,13 +2,14 @@
 import { T, EGRI, ara, kis, rast, yak } from "../motor.js";
 import { M, MB, R, ag, kutu, kure, silindir, torna, grup, tekle } from "../kit.js";
 import { zemin } from "../ortak.js";
+import { masa } from "../sus.js";
 import { takim, zar, oturan } from "../cok.js";
 import { ses, E, titre, tirman, hisirti } from "../ses.js";
 
 const U = 0.65, YOL = []; { let c = 4, r = 10; YOL.push([c, r]); for (const [dc, dr, n] of [[0, -1, 4], [-1, 0, 4], [0, -1, 2], [1, 0, 4], [0, -1, 4], [1, 0, 2], [0, 1, 4], [1, 0, 4], [0, 1, 2], [-1, 0, 4], [0, 1, 4], [-1, 0, 1]]) for (let i = 0; i < n; i++) YOL.push([(c += dc), (r += dr)]); }
 const don = (c, r, t) => { let x = c - 5, z = r - 5; for (let i = 0; i < t; i++) [x, z] = [-z, x]; return [x * U, z * U]; };
 export default function (m, ui, secim) {
-  const s = m.sahne, k = takim(m, ui, secim, { can: 1, hedef: 1 }), n = k.n, KO = n === 2 ? [0, 2] : [0, 1, 2, 3]; m.gok("#ffc978", "#fff1cf"); m.gunesYon.set(-5, 13, 5); m.golge(9); m.kamera([0, 17.5, 6.6], [0, 0, 0.1], 42, 3.95); zemin(s, 0xf0a860, -0.42);
+  const s = m.sahne, k = takim(m, ui, secim, { can: 1, hedef: 1 }), n = k.n, KO = n === 2 ? [0, 2] : [0, 1, 2, 3]; m.gok("#ffc978", "#fff1cf"); m.gunesYon.set(-5, 13, 5); m.golge(9); m.kamera([0, 17.5, 6.6], [0, 0, 0.1], 42, 3.95); zemin(s, 0xf0a860, -0.42, 90, "ahsap"); masa(m, -0.42, [["cay", -0.66, 0.6, 1.0], ["simit", 0.62, 0.585, 1.0], ["lokum", 0.62, -0.72, 1.0, 0.4], ["kurabiye", -0.62, -0.74, 1.0]]);
   { const g = grup(ag(kutu(11.5 * U, 0.3, 11.5 * U, 0.16), 0xfffaf0, 0, -0.16)); YOL.forEach(([c, r], i) => { const o = i % 10 === 0 ? KO.indexOf(i / 10) : -1; g.add(ag(silindir(U * 0.44, U * 0.46, 0.08, 20), o >= 0 ? k.renk(o) : 0xe6d9c6, (c - 5) * U, 0.02, (r - 5) * U)); }); KO.forEach((t, i) => { for (let j = 0; j < 3; j++) { const [x, z] = don(5, 9 - j, t); g.add(ag(silindir(U * 0.44, U * 0.46, 0.09, 20), k.renk(i), x, 0.025, z)); } const [x, z] = don(1.6, 8.4, t); g.add(ag(kutu(3.7 * U, 0.12, 3.7 * U, 0.1), k.renk(i), x, 0, z)); for (const [a, b] of [[1.1, 7.35], [2.65, 7.35], [2.65, 8.9]]) { const [p, q] = don(a, b, t); g.add(ag(silindir(U * 0.5, U * 0.5, 0.08, 20), 0xffffff, p, 0.04, q)); } }); s.add(tekle(g, 0.55)); const y = ag(silindir(1.35 * U, 1.4 * U, 0.1, 40), 0x7a5230, 0, 0.02); s.add(y); }
   const otr = oturan(s, k, KO.map((t) => { const [x, z] = don(1.05, 8.95, t); return [x, 0.1, z]; }), 0.5), z = zar(s, m, 0.8); z.g.position.set(0, z.y0 + 0.08, 0); z.y0 += 0.08;
   const PT = k.tur.map((_, i) => { const r = k.renk(i), g = grup(ag(torna([[0, 0], [0.27, 0], [0.28, 0.07], [0.22, 0.13], [0.13, 0.34], [0.12, 0.42], [0, 0.42]]), r), ag(kure(0.2, 20), r, 0, 0.56), ag(silindir(0.17, 0.17, 0.05, 20), 0xffffff, 0, 0.4)); for (const q of [-1, 1]) g.add(ag(kure(0.062, 10), 0xffffff, q * 0.085, 0.62, 0.155), ag(kure(0.034, 8), 0x1a1426, q * 0.085, 0.63, 0.205)); return [tekle(g, 0.3)]; });

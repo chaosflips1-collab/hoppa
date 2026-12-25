@@ -1,13 +1,14 @@
 /* Engel Koşusu: kendi kulvarında koş, engele gelince dokun zıpla, ipi ilk göğüsle. 2-4 kişi. */
 import { T, EGRI, ara, kis, rast, yak } from "../motor.js";
 import { M, MB, R, ag, kutu, kure, silindir, grup, hayvan, agac, cali, tekle, dokuYap } from "../kit.js";
+import { desenli, asfalt } from "../ortak.js";
 import { takim, say } from "../cok.js";
 import { ses, E, titre, tirman, hisirti } from "../ses.js";
 
 const BOY = 105, HIZ = 7.2, G = 24;
 export default function (m, ui, secim) {
   const s = m.sahne, k = takim(m, ui, secim, { hedef: 2 }), n = k.n, AR = n < 4 ? 1.85 : 1.6, KX = (i) => (i - (n - 1) / 2) * AR; m.gok("#7ed0ff", "#fff3cf", [0xf4efd0, 24, 58]); m.gunesYon.set(-5, 12, 6); m.golge(8, 8, 18);
-  const ot = ag(new T.PlaneGeometry(70, 220), M(0x7cc95a, { roughness: 0.95 }), 0, -0.06, -70); ot.rotation.x = -Math.PI / 2; s.add(ot); for (let i = 0; i < n; i++) { const y = ag(new T.PlaneGeometry(AR * 0.96, 190), M(0xe8875a, { roughness: 0.9 }), KX(i), 0, -70); y.rotation.x = -Math.PI / 2; s.add(y); for (const q of [-1, 1]) { const c = ag(new T.PlaneGeometry(0.06, 190), MB({ color: 0xffffff }), KX(i) + q * AR * 0.48, 0.012, -70, false); c.rotation.x = -Math.PI / 2; s.add(c); } }
+  const ot = ag(new T.PlaneGeometry(70, 220), desenli("cim", 0x86d062, 70, 220), 0, -0.06, -70); ot.rotation.x = -Math.PI / 2; s.add(ot); for (let i = 0; i < n; i++) { const y = ag(new T.PlaneGeometry(AR * 0.96, 190), asfalt(0xf0936a, AR * 0.96, 190), KX(i), 0, -70); y.rotation.x = -Math.PI / 2; s.add(y); for (const q of [-1, 1]) { const c = ag(new T.PlaneGeometry(0.06, 190), MB({ color: 0xffffff }), KX(i) + q * AR * 0.48, 0.012, -70, false); c.rotation.x = -Math.PI / 2; s.add(c); } }
   for (let i = 0; i < 24; i++) for (const q of [-1, 1]) { const a = i % 3 === 1 ? cali() : agac(i % 2); a.position.set(q * (n * AR / 2 + 1.5 + (i * 7 % 5) * 0.5), 0, 6 - i * 5.6 - (q > 0 ? 2.4 : 0)); a.scale.multiplyScalar(0.9 + (i % 3) * 0.15); s.add(a); }
   const son = grup(ag(silindir(0.12, 0.12, 3.4, 12), 0xffffff, -n * AR / 2 - 0.2, 1.7), ag(silindir(0.12, 0.12, 3.4, 12), 0xffffff, n * AR / 2 + 0.2, 1.7), ag(kutu(n * AR + 0.8, 0.8, 0.14, 0.06), M(0xffffff, { map: dokuYap(512, 64, (x) => { for (let a = 0; a < 32; a++) for (let c = 0; c < 4; c++) { x.fillStyle = (a + c) % 2 ? "#fff" : "#2b1742"; x.fillRect(a * 16, c * 16, 16, 16); } }) }), 0, 3.2)); son.position.z = -BOY; s.add(son);
   const engG = tekle(grup(ag(kutu(AR * 0.8, 0.16, 0.12, 0.05), 0xffffff, 0, 0.62), ag(kutu(AR * 0.8, 0.12, 0.1, 0.04), 0xff3d5e, 0, 0.4), ag(kutu(0.1, 0.62, 0.1, 0.04), 0x4a3560, -AR * 0.34, 0.31), ag(kutu(0.1, 0.62, 0.1, 0.04), 0x4a3560, AR * 0.34, 0.31)), 0.5), camG = ag(new T.CircleGeometry(AR * 0.4, 24), M(0x7a4a2a, { roughness: 0.25 }), 0, 0.016, 0, false); camG.rotation.x = -Math.PI / 2;

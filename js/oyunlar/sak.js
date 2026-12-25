@@ -1,13 +1,13 @@
 /* Şak!: iki kart aynıysa ilk vuran puanı alır. Tek kişi turnuva ya da aynı telefonda iki kişi. */
 import { T, EGRI, ara, kis, rast, sec, yak } from "../motor.js";
 import { M, MB, R, ag, kutu, kure, silindir, grup, hayvan, HAYVAN, tekle } from "../kit.js";
-import { zemin } from "../ortak.js";
+import { zemin, desenli } from "../ortak.js";
 import { meyve } from "../meyve.js";
 import { ses, E, titre, tirman, hisirti } from "../ses.js";
 
 const RAK = ["ayi", "tavuk", "penguen", "kurbaga", "tavsan", "kostebek", "kedi", "tilki"], KZ = 5;
 export default function (m, ui, secim) {
-  const iki = secim.mod === "iki", s = m.sahne; m.gok("#ffb86b", "#ffe6a8"); m.gunesYon.set(-4, 13, 4); m.golge(9); m.kamera([0, 15.5, 5], [0, 0, 0.1], 42, 3.8); zemin(s, 0xf0a860, -0.3); for (const y of [-1, 1]) { const q = ag(new T.PlaneGeometry(20, 12), M((y > 0) !== (secim.ben === 1) ? 0x5a9cf0 : 0xff6b7d, { roughness: 0.95 }), 0, -0.28, y * 6.9); q.rotation.x = -Math.PI / 2; q.castShadow = false; s.add(q); } const ms = grup(ag(silindir(3.3, 3.15, 0.35, 60), 0x9a6638, 0, -0.18), ag(silindir(3.05, 3.05, 0.05, 60), 0x3f9a78, 0, 0.01)); s.add(ms);
+  const iki = secim.mod === "iki", s = m.sahne; m.gok("#ffb86b", "#ffe6a8"); m.gunesYon.set(-4, 13, 4); m.golge(9); m.kamera([0, 15.5, 5], [0, 0, 0.1], 42, 3.8); zemin(s, 0xf0a860, -0.3, 90, "ahsap"); for (const y of [-1, 1]) { const q = ag(new T.PlaneGeometry(20, 12), desenli("nokta", (y > 0) !== (secim.ben === 1) ? 0x5a9cf0 : 0xff6b7d, 20, 12), 0, -0.28, y * 6.9); q.rotation.x = -Math.PI / 2; q.castShadow = false; s.add(q); } const ms = grup(ag(silindir(3.3, 3.15, 0.35, 60), 0x9a6638, 0, -0.18), ag(silindir(3.05, 3.05, 0.05, 60), 0x3f9a78, 0, 0.01)); s.add(ms);
   const KM = [0, 1, 2, 3, 4, 6, 8, 10], K = [-1, 1].map((k) => { const g = grup(ag(kutu(2.2, 0.14, 2.9, 0.12), 0xfffdf6), ag(kutu(2.0, 0.02, 2.7, 0.08), 0xffe3ea, 0, 0.075)), y = grup(); y.position.y = 0.1; g.add(y); g.position.set(k * 1.25, 0.12, 0); s.add(g); return { g, y, t: -1 }; }), ben = secim.karakter || "kedi", RS = RAK.filter((q) => q !== ben), P = []; const el = [0, 1].map((i) => { const c = i ? 0xff4d63 : 0x2f7de0, g = tekle(grup((() => { const q = ag(kure(0.85, 24), c); q.scale.y = 0.35; return q; })(), ...[-0.62, -0.22, 0.2, 0.6].map((x, n) => { const q = ag(new T.CapsuleGeometry(0.2, 0.7, 6, 12), c, x, 0, (ust(i) ? 1 : -1) * (0.95 - Math.abs(n - 1.5) * 0.12)); q.rotation.x = Math.PI / 2; return q; })), 0.4); g.position.set(0, 1.6, ust(i) ? -12 : 12); s.add(g); return g; });
   let S = [0, 0], dur = "say", bitti = false, ilk = true, skor = 0, tur = 0, t0 = 0, bekle = 1, el0 = 0, yz = 0, sev = -1, ceza = [0, 0], son = 0;
   /* Ayrı telefonda herkes kendini altta görür */

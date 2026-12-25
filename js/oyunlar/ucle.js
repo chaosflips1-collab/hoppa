@@ -6,7 +6,7 @@ import { meyve } from "../meyve.js";
 import { ses, E, titre, tirman } from "../ses.js";
 
 export default function (m, ui, secim) {
-  const s = m.sahne; m.gok("#8fd0f0", "#ffeac2"); m.gunesYon.set(-4, 13, 5); m.golge(9); m.kamera([0, 17, 5], [0, 0, 0.5], 42, 3.75); zemin(s, 0x5f9f86, -0.4); const tp = grup(ag(kutu(7.2, 0.35, 1.35, 0.16), 0x9a6638, 0, -0.1, 5)); for (let i = 0; i < 7; i++) tp.add(ag(kutu(0.92, 0.1, 1.05, 0.05), 0x6e4524, (i - 3) * 0.98, 0.08, 5)); s.add(tekle(tp, 0.6)); const h = kahraman(s, secim, "ayi", 0, -0.4, 6.9, 0.8); h.g.rotation.x = -0.75;
+  const s = m.sahne; m.gok("#8fd0f0", "#ffeac2"); m.gunesYon.set(-4, 13, 5); m.golge(9); m.kamera([0, 17, 5], [0, 0, 0.5], 42, 3.75); zemin(s, 0x5f9f86, -0.4, 90, "pote"); const tp = grup(ag(kutu(7.2, 0.35, 1.35, 0.16), 0x9a6638, 0, -0.1, 5)); for (let i = 0; i < 7; i++) tp.add(ag(kutu(0.92, 0.1, 1.05, 0.05), 0x6e4524, (i - 3) * 0.98, 0.08, 5)); s.add(tekle(tp, 0.6)); const h = kahraman(s, secim, "ayi", 0, -0.4, 6.9, 0.8); h.g.rotation.x = -0.75;
   const tG = kutu(0.92, 0.3, 1.02, 0.12), tM = M(0xfffaf0, { roughness: 0.35 }), kM = M(0x9fa9b8, { roughness: 0.6 }), mey = Array.from({ length: 11 }, (_, i) => { const g = meyve(i); return g.isMesh ? g : tekle(g, 0.35); }); let L = [], Tp = [], bol = 0, skor = 0, bitti = false, gecis = false, ilk = true, sevT = 0, geri = [], seri = 0, serT = 0, hak = 3, dolu = false;
   const kapali = (q) => L.some((k) => !k.al && k.kt > q.kt && Math.abs(k.x - q.x) < 0.85 && Math.abs(k.z - q.z) < 0.95);
   function kur(n) {

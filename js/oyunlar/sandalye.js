@@ -2,12 +2,14 @@
 import { T, EGRI, ara, kis, rast, yak } from "../motor.js";
 import { M, MB, R, ag, kutu, kure, silindir, grup, hayvan, tekle, dokuYap } from "../kit.js";
 import { takim } from "../cok.js";
+import { zemin } from "../ortak.js";
+import { masa } from "../sus.js";
 import { ses, E, titre, tirman, hisirti } from "../ses.js";
 
 const NOTA = [0, 4, 7, 12, 7, 4, 2, 5, 9, 14, 9, 5];
 export default function (m, ui, secim) {
   const s = m.sahne, k = takim(m, ui, secim, { hedef: 2 }), n = k.n; m.gok("#ff9ec4", "#ffe7c9"); m.gunesYon.set(-5, 13, 5); m.golge(9); m.kamera([0, 15, 7.6], [0, 0, 0], 42, 3.85, 4.4);
-  const yer = ag(new T.PlaneGeometry(60, 60), M(0xf7b27a, { roughness: 0.9 }), 0, -0.2, 0); yer.rotation.x = -Math.PI / 2; s.add(yer); const hali = ag(new T.CircleGeometry(3.75, 60), M(0xffffff, { roughness: 0.95, map: dokuYap(512, 512, (x) => { [["#e8476a", 256], ["#ffd36b", 226], ["#7a4fd0", 208], ["#ff8fb1", 150], ["#ffe9c4", 96]].forEach(([c, r]) => { x.fillStyle = c; x.beginPath(); x.arc(256, 256, r, 0, 7); x.fill(); }); }) }), 0, -0.17, 0); hali.rotation.x = -Math.PI / 2; s.add(hali);
+  zemin(s, 0xf7b27a, -0.2, 60, "ahsap"); masa(m, -0.2, [["balon", -0.78, 0.5, 1], ["hediye", 0.72, -0.62, 0.95], ["balon", -0.72, -0.66, 0.9, 2], ["hediye", 0.78, 0.52, 0.8, 1]]); const hali = ag(new T.CircleGeometry(3.75, 60), M(0xffffff, { roughness: 0.95, map: dokuYap(512, 512, (x) => { [["#e8476a", 256], ["#ffd36b", 226], ["#7a4fd0", 208], ["#ff8fb1", 150], ["#ffe9c4", 96]].forEach(([c, r]) => { x.fillStyle = c; x.beginPath(); x.arc(256, 256, r, 0, 7); x.fill(); }); }) }), 0, -0.17, 0); hali.rotation.x = -Math.PI / 2; s.add(hali);
   const pl = grup(ag(silindir(0.5, 0.5, 0.05, 36), 0x1e1a2a), ag(silindir(0.16, 0.16, 0.06, 20), 0xffc928)), kutuP = ag(kutu(1.2, 0.3, 1.2, 0.1), 0x2ec4b6, 0, -0.02); pl.position.y = 0.17; for (const a of [0, 2.1, 4.2]) pl.add(ag(kutu(0.05, 0.03, 0.2, 0.01), 0x7a728c, Math.cos(a) * 0.34, 0.02, Math.sin(a) * 0.34)); s.add(pl, kutuP);
   const sanG = tekle(grup(ag(kutu(0.95, 0.16, 0.95, 0.07), 0xffffff, 0, 0.5), ag(kutu(0.95, 0.9, 0.14, 0.07), 0xffffff, 0, 1.05, -0.42), ...[[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([a, b]) => ag(kutu(0.12, 0.5, 0.12, 0.04), 0xd9c7f0, a * 0.38, 0.22, b * 0.38))), 0.5), nota = Array.from({ length: 5 }, (_, i) => { const q = ag(kure(0.1, 10), [0xffc928, 0xffffff, 0x7be0ff][i % 3], 0, -5, 0, false); s.add(q); return q; });
   const P = k.tur.map((tr, i) => { const h = hayvan(tr), d = ag(silindir(0.6, 0.64, 0.1, 30), k.renk(i), 0, 0.02), g = grup(h.g, d); h.g.scale.setScalar(0.82); h.g.position.y = 0.06; s.add(g); return { h, g, d, sag: true, a: 0, ot: -1, tk: 0, ai: 0, x: 0, z: 0, y: 0 }; });

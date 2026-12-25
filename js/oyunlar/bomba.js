@@ -2,11 +2,12 @@
 import { T, EGRI, ara, kis, rast, yak } from "../motor.js";
 import { M, MB, R, ag, kutu, kure, silindir, grup, hayvan } from "../kit.js";
 import { zemin, susle } from "../ortak.js";
+import { masa, SUS } from "../sus.js";
 import { takim, say } from "../cok.js";
 import { ses, E, titre, tirman, hisirti } from "../ses.js";
 
 export default function (m, ui, secim) {
-  const s = m.sahne, k = takim(m, ui, secim), n = k.n; m.gok("#ffcf6b", "#fff2c4"); m.gunesYon.set(-5, 13, 5); m.golge(9); m.kamera([0, 15, 9.5], [0, 0, 0.1], 42, n === 2 ? 2.95 : 3.75, 6.3); zemin(s, 0xf2b14e, -0.3); const hl = ag(silindir(3.3, 3.4, 0.24, 60), 0xffe7a8, 0, -0.14); hl.scale.z = 1.62; s.add(hl, ag(silindir(1.1, 1.1, 0.06, 40), 0xf08a4b, 0, 0));
+  const s = m.sahne, k = takim(m, ui, secim), n = k.n; m.gok("#ffcf6b", "#fff2c4"); m.gunesYon.set(-5, 13, 5); m.golge(9); m.kamera([0, 15, 9.5], [0, 0, 0.1], 42, n === 2 ? 2.95 : 3.75, 6.3); zemin(s, 0xf2b14e, -0.3, 90, "kilim"); masa(m, -0.3, [["hediye", 0, 0.66, 0.85], ["balon", -0.08, -0.86, 0.85]]); { const p = SUS.pasta(); p.position.y = 0.03; s.add(p); } const hl = ag(silindir(3.3, 3.4, 0.24, 60), 0xffe7a8, 0, -0.14); hl.scale.z = 1.62; s.add(hl, ag(silindir(1.1, 1.1, 0.06, 40), 0xf08a4b, 0, 0));
   const YER = n === 2 ? [[0, 4.5], [0, -4.5]] : n === 3 ? [[-2.1, 3.4], [2.1, 3.4], [0, -4.2]] : [[-2.1, 3.9], [2.1, 3.9], [-2.1, -3.9], [2.1, -3.9]], TUR = n === 2 ? [0, 1] : n === 3 ? [0, 2, 1] : [0, 2, 3, 1];
   const P = k.tur.map((tr, i) => { const h = hayvan(tr), d = ag(silindir(0.85, 0.92, 0.16, 36), k.renk(i), 0, 0.02), g = grup(d, h.g); h.g.position.y = 0.1; h.g.scale.setScalar(0.95); h.g.rotation.y = Math.atan2(-YER[i][0], -YER[i][1]) * 0.75; g.position.set(YER[i][0], 0, YER[i][1]); s.add(g); return { h, g, d, can: secim.kisa ? 2 : 3, kilit: 0, ai: 0, sal: 0 }; });
   const govM = M(0x2a2438, { roughness: 0.25 }), bom = grup(ag(kure(0.42, 26), govM), ag(silindir(0.13, 0.15, 0.16, 14), 0x6a6280, 0, 0.44), ag(silindir(0.035, 0.035, 0.24, 8), 0xe9d3a0, 0, 0.62)), kiv = ag(kure(0.12, 10), MB({ color: 0xffd23f }), 0, 0.78, 0, false); for (const q of [-1, 1]) bom.add(ag(kure(0.09, 10), 0xffffff, q * 0.14, 0.08, 0.37), ag(kure(0.05, 8), 0x120e18, q * 0.14, 0.07, 0.44)); bom.add(kiv); s.add(bom);

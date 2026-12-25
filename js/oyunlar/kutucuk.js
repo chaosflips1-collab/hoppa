@@ -2,12 +2,13 @@
 import { T, EGRI, ara, kis, rast, sec, yak } from "../motor.js";
 import { M, R, ag, kutu, kure, silindir, grup, hayvan, HAYVAN, yildizGeo, kalpGeo, tekle } from "../kit.js";
 import { zemin, susle, karistir } from "../ortak.js";
+import { masa } from "../sus.js";
 import { takim, oturan } from "../cok.js";
 import { ses, E, titre, tirman } from "../ses.js";
 
 const RAK = ["kurbaga", "tavuk", "tavsan", "penguen", "ayi", "tilki", "kostebek"], REN = [0, 0x2f8df0, 0xff5470, 0x2fae5a, 0xffb81f];
 export default function (m, ui, secim) {
-  const iki = secim.mod === "iki", s = m.sahne, k4 = iki ? takim(m, ui, secim) : null, n4 = iki ? k4.n : 2; m.gok("#ffd3a0", "#fff3d8"); m.gunesYon.set(-5, 13, 5); m.golge(9); m.kamera([0, 15.5, 7.6], [0, 0, 0.75], 42, 3.4); zemin(s, 0xf2b880, -0.3);
+  const iki = secim.mod === "iki", s = m.sahne, k4 = iki ? takim(m, ui, secim) : null, n4 = iki ? k4.n : 2; m.gok("#ffd3a0", "#fff3d8"); m.gunesYon.set(-5, 13, 5); m.golge(9); m.kamera([0, 15.5, 7.6], [0, 0, 0.75], 42, 3.4); zemin(s, 0xf2b880, -0.3, 90, "ahsap"); masa(m, -0.3, [["kalem", -0.74, 0.7, 0.75, 0.4], ["kahve", 0.74, 0.7, 0.8], ["saksi", 0, -0.86, 0.8]]);
   let W = n4 > 2 ? 5 : 4, H = n4 > 2 ? 6 : 5, O = n4 > 2 ? 1.13 : 1.36, K = [], B = [], sira = 1, S = [0, 0, 0, 0, 0], no = 0, skor = 0, bitti = false, dur = "bekle", bek = 0, tah = null, ilk = true, sev = 0, bas1 = 1; const ben = hayvan(secim.karakter || "kedi"); ben.g.position.set(-1.7, -0.3, 5.5); ben.g.rotation.set(-0.65, 0.3, 0); s.add(ben.g); let ra = null; const RS = RAK.filter((q) => q !== ben.tur), pl = [0, 1, 2].map((i) => { if (!i) return; const p = ag(silindir(0.95, 1, 0.12, 36), REN[i], i === 1 ? -1.7 : 1.7, -0.26, 5.5); s.add(p); return p; });
   const otr = iki ? oturan(s, k4, k4.tur.map((_, i) => [(i - (n4 - 1) / 2) * (n4 > 2 ? 1.42 : 3.4), -0.26, 5.5]), n4 > 2 ? 0.68 : 1) : null; if (iki) { ben.g.visible = false; pl[1].visible = pl[2].visible = false; }
   function rakip() { if (iki) { ra = ben; return; } if (ra) s.remove(ra.g); ra = hayvan(RS[no % RS.length]); ra.g.position.set(1.7, -0.3, 5.5); ra.g.rotation.set(-0.65, -0.3, 0); s.add(ra.g); }

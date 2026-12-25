@@ -53,7 +53,7 @@ export class Motor {
       if (this.gunes) this.gunes.dispose();
       if (this.sahne.background && this.sahne.background.dispose) this.sahne.background.dispose();
     }
-    this.yaziKat.textContent = ""; this.gozler = null;
+    this.yaziKat.textContent = ""; this.gozler = null; this.kenar = [];
     const s = this.sahne = new T.Scene(); s.environment = this.cevre; s.environmentIntensity = 0.5;
     this.gokIsik = new T.HemisphereLight(0xffffff, 0xcbb7a0, 1.12); s.add(this.gokIsik);
     const g = this.gunes = new T.DirectionalLight(0xfff0d6, 2.3); g.castShadow = true; g.shadow.mapSize.set(1024, 1024); g.shadow.bias = -0.0004; g.shadow.normalBias = 0.035; g.shadow.radius = 4;
@@ -70,8 +70,11 @@ export class Motor {
   _kam() {
     const c = this.cam; c.aspect = (this.W || 9) / (this.H || 16);
     let y = Math.tan(this.kFov * Math.PI / 360); if (this.kEn) y = Math.max(this.kBoy ? this.kBoy / this.kUz : y, this.kEn / (this.kUz * c.aspect));
-    c.fov = Math.min(100, Math.atan(y) * 360 / Math.PI); c.updateProjectionMatrix(); this._kamYer();
+    c.fov = Math.min(100, Math.atan(y) * 360 / Math.PI); c.updateProjectionMatrix(); this._kamYer(); this._kenarYer();
   }
+  /* Süsler ekranın kenarına göre durur: her boyda ekranda masanın boş yerinde kalır. x, y: -1..1 ekran, h: yükseklik */
+  kenarKoy(o, x, y, h = 0, e = "y") { this.sahne.add(o); this.kenar.push({ o, x, y, h, e }); this._kenarYer(); return o; }
+  _kenarYer() { for (const k of this.kenar || []) { k.o.position.copy(this.isin({ x: k.x, y: k.y }, k.e, k.h)); } }
   _kamYer() {
     const c = this.cam, k = this.cevir ? -1 : 1; c.position.set(this.kamPos.x * k, this.kamPos.y, this.kamPos.z * k);
     if (this.sarsinti > 0.001) { const s = this.sarsinti; c.position.x += rast(-s, s); c.position.y += rast(-s, s); }
