@@ -45,10 +45,10 @@ public class Ana extends ComponentActivity {
         });
     }
 
-    /* Yalnız davet linkindeki parça alınır, gerisi yok sayılır */
+    /* Yalnız davet (oda) ve meydan okuma (oyun-puan) parçası alınır, gerisi yok sayılır */
     private static String adres(Intent i) {
         Uri u = i == null ? null : i.getData(); String p = u == null ? null : u.getFragment();
-        return p != null && p.matches("oda-[A-Za-z]{5}") ? KOK + "#" + p : KOK;
+        return p != null && p.matches("oda-[A-Za-z]{5}|[a-z]{2,14}-[0-9]{1,9}") ? KOK + "#" + p : KOK;
     }
 
     @SuppressLint("SetJavaScriptEnabled")
@@ -73,6 +73,8 @@ public class Ana extends ComponentActivity {
         /* Site yalnız el bitince çağırır; sıklığı orada ayarlanır */
         @JavascriptInterface public void arada() { runOnUiThread(() -> reklam.arada()); }
         @JavascriptInterface public void serit(boolean acik) { runOnUiThread(() -> reklam.serit(acik)); }
+        @JavascriptInterface public boolean odulVar() { return reklam.odulVar(); }
+        @JavascriptInterface public void odul() { runOnUiThread(() -> reklam.odul(tamam -> w.evaluateJavascript("window.hoppaOdul&&hoppaOdul(" + (tamam ? 1 : 0) + ")", null))); }
         @JavascriptInterface public void paylas(String yazi) {
             runOnUiThread(() -> startActivity(Intent.createChooser(new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, yazi), null)));
         }

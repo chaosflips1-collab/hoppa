@@ -1,5 +1,5 @@
 /* Çevrimdışı oynama: önce ağ, olmazsa önbellek */
-const AD = "hoppa-11";
+const AD = "hoppa-12";
 self.addEventListener("install", () => self.skipWaiting());
 self.addEventListener("activate", (e) => e.waitUntil(caches.keys().then((l) => Promise.all(l.filter((k) => k.startsWith("hoppa-") && k !== AD).map((k) => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener("fetch", (e) => {

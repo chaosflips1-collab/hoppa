@@ -17,8 +17,8 @@ def reklam = new Properties(); rootProject.file("reklam.properties").withInputSt
 android {
     namespace "app.hoppa.oyunlar"
     compileSdk 36
-    defaultConfig { applicationId "app.hoppa.oyunlar"; minSdk 24; targetSdk 36; versionCode 1; versionName "1.0"
-        manifestPlaceholders = [reklamUygulama: reklam.uygulama]; buildConfigField "String", "ARADA", "\"${reklam.arada}\""; buildConfigField "String", "SERIT", "\"${reklam.serit}\"" }
+    defaultConfig { applicationId "app.hoppa.oyunlar"; minSdk 24; targetSdk 36; versionCode 2; versionName "1.1"
+        manifestPlaceholders = [reklamUygulama: reklam.uygulama]; buildConfigField "String", "ARADA", "\"${reklam.arada}\""; buildConfigField "String", "SERIT", "\"${reklam.serit}\""; buildConfigField "String", "ODULLU", "\"${reklam.odullu}\"" }
     buildFeatures { buildConfig true }
     compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
     sourceSets.main.assets.srcDir(www)

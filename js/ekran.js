@@ -6,7 +6,10 @@ let kip = null, taban = 0, ek = null, haber = null, tam = false, don = 0;
 export const ekran = { get don() { return don; } };
 export function ekranKur(e, f) { ek = e; haber = f; addEventListener("resize", koy); if (screen.orientation && screen.orientation.addEventListener) screen.orientation.addEventListener("change", koy); }
 function koy() {
-  const o = don; don = !kip || kip === "dur" ? 0 : kip === "yatay" ? (yatik() ? 0 : 90) : (((taban - aci()) % 360) + 360) % 360; const s = ek.style;
+  const o = don; don = !kip || kip === "dur" ? 0 : kip === "yatay" ? (yatik() ? 0 : 90) : (((taban - aci()) % 360) + 360) % 360;
+  /* Kilitlenince açı değeri değişip ekran yerinde kalabilir: ekranın biçimi açıdan önce gelir */
+  if (kip === "dik" && (don % 180 !== 0) !== yatik()) don = (o % 180 !== 0) === yatik() ? o : (don + 90) % 360;
+  const s = ek.style;
   if (!don) { if (o) s.inset = s.width = s.height = s.transform = ""; } else { const yan = don % 180 !== 0, W = innerWidth, H = innerHeight, w = yan ? H : W, h = yan ? W : H; s.inset = "auto"; s.left = (W - w) / 2 + "px"; s.top = (H - h) / 2 + "px"; s.width = w + "px"; s.height = h + "px"; s.transform = `rotate(${don}deg)`; }
   ek.classList.toggle("donuk", !!don); if (o !== don || don) haber && haber();
 }
